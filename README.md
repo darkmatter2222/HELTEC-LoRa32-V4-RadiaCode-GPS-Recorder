@@ -42,7 +42,7 @@ A compact, battery-powered recorder for **RadiaCode measurements and GPS tracks*
 
 ![Revision B closed case, captured carriage and preserved ball mount](docs/assets/enclosure-gallery.png)
 
-**Revision B: 91 × 45 × 31.5 mm.** This is a clean-sheet replacement for the rejected top-loading tray. It restores side loading, keeps the proven **69 × 37 × 11 mm V2 battery channel**, and adds PCB edge rails, a separate GPS cradle, a keyed Wi-Fi antenna sleeve, and integral flexure buttons. The GPS ceramic faces the outer cover and is retained by its PCB ends, away from the main board. Rounded outer edges and side-wall-supported M3 fasteners replace the old sharp box and thin corner posts.
+**Revision B: 91 × 45 × 31.5 mm.** This is a clean-sheet replacement for the rejected top-loading tray. It restores side loading, keeps the proven **69 × 37 × 11 mm V2 battery channel**, and adds PCB edge rails, a separate GPS cradle, an open LoRa bulkhead port, and reinforced integral flexure buttons. The GPS ceramic faces the outer cover and is retained by its PCB ends, away from the main board. Rounded outer edges and side-wall-supported M3 fasteners replace the old sharp box and thin corner posts.
 
 The installed windshield ball and split jaws remain byte-identical. The larger device uses a new cradle. The back stays flush; the optional LoRa port is a reinforced, closed pilot in the GPS nose.
 
@@ -51,7 +51,7 @@ The installed windshield ball and split jaws remain byte-identical. The larger d
 | [Assembly and printing guide](hardware/v4/README.md) | Loading order, PLA orientations, inserts, screws and fit coupons |
 | [Engineering review](hardware/v4/rev-b/DESIGN-REVIEW.md) | Photo findings, Heltec CAD/drawing sources, retention and qualification limits |
 | [Interactive assembly review](hardware/v4/rev-b/Assembly-Review.html) | Download/open locally; orbit, explode and animate each loading stage |
-| [Print-oriented parts](hardware/v4/rev-b/PRINT) | Shell, cap with flexures, guided carriage, keeper, antenna sleeve, new cradle and fit coupons |
+| [Print-oriented parts](hardware/v4/rev-b/PRINT) | Shell, cap with flexures, guided carriage, keeper, new cradle and fit coupons |
 | [3D assembly](hardware/v4/rev-b/assembly_REVIEW.glb) | CAD with documented electronics envelopes; not a plate of printable parts |
 | [Geometry checks](hardware/v4/rev-b/review/checks.json) | Component clearances, mated-plug reservations, insertion stages, fastener/tool access and mount hashes |
 
@@ -59,6 +59,8 @@ The installed windshield ball and split jaws remain byte-identical. The larger d
 <summary><strong>See the internal retention and buttons</strong></summary>
 
 ![Guided electronics carriage and integral-button cap](hardware/v4/rev-b/review/carriage.png)
+
+![Open LoRa connector hole](hardware/v4/rev-b/review/lora-port.png)
 
 ![Integral flexure buttons](hardware/v4/rev-b/review/buttons.png)
 

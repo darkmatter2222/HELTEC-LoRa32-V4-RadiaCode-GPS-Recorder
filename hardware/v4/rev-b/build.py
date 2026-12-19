@@ -76,14 +76,16 @@ cap-=rr(-39.0,-10.0,3.0,-34.4,10.0,11.2,1.0)
 cap-=rr(-38.5,-18.5,-4.0,-34.4,18.5,5.5,1.0)
 # Broad center stop bears on pack end, not on its leads.
 cap+=box(-35.2,-12,-4.5,-34.5,12,-2.5)
-# Integral cap flexures: approximately11.3mm effective length, 0.8mm thick.
+# Integral cap flexures: 3.6mm-wide spring webs, flared roots and 1.6mm button faces.
+# Keep the spring web 0.8mm thick for compliance; strength/fatigue require printed testing.
 # Stem rests 0.30mm above modeled switch; mechanical shoulder stops at 0.60mm.
 button_x=-29.8409
 for y in (-7.9057,7.9058):
     slot=rr(-33.1,y-3.0,19.4,-19.0,y+3.0,22.5,.8)
     cap-=slot
-    beam=rr(-30.0,y-1.2,20.7,-18.5,y+1.2,21.5,.6)
-    pad=rr(button_x-2.3,y-2.3,20.7,button_x+2.3,y+2.3,21.5,.8)
+    beam=rr(-30.0,y-1.8,20.7,-18.5,y+1.8,21.5,.8)
+    beam+=M.batch_hull([rr(-23.0,y-1.8,20.7,-22.0,y+1.8,21.5,.4),rr(-19.5,y-2.4,20.7,-18.5,y+2.4,21.5,.4)])
+    pad=rr(button_x-2.3,y-2.3,19.9,button_x+2.3,y+2.3,21.5,.8)
     stem=cyl(1.0,15.3201,5.6,button_x,y)
     cap+=beam+pad+stem
 # Board carriage rides on shell rails, then is captured axially by the end cap.
@@ -106,7 +108,7 @@ for y in (-14.8,14.8):cap+=box(-34.6,y-1.0,6.3,-34.2,y+1.0,8.1)
 # Button overload shoulders connect to the stationary cap, clear of the switches.
 for y in (-7.9057,7.9058):
     sy=1 if y>0 else -1
-    foot=box(-34.6,9.9,18.7,button_x+2.8,11.5,20.1)
+    foot=box(-34.6,9.9,17.9,button_x+2.8,11.5,19.3)
     if sy<0:foot=foot.mirror((0,1,0))
     cap+=foot
 # GPS orientation: ceramic +Z, PCB top14.0; X=36-localZ,Y=-localX.
@@ -136,32 +138,17 @@ for sign in (-1,1):
 keeper+=box(26.0,-11.5,16.7,27.6,11.5,17.9)
 for y in (-11.5,11.5):keeper+=box(26.0,y-1.0,11.4,27.6,y+1.0,17.9)
 # Optional LoRa SMA at GPS nose, outside battery bay and ceramic footprint.
-# A solid pilot membrane is the default; drill 6.4mm only after fitting the pigtail.
+# Open 6.4mm bulkhead through-hole; no membrane to drill out.
 shell+=xcyl(5.0,47.0,3.5,14.0,11.5)
-shell-=xcyl(3.2,44.0,5.9,14.0,11.5) # 0.6mm closed outer membrane
+shell-=xcyl(3.2,44.0,7.0,14.0,11.5) # extends past outer nose x=50.5
 sma=xcyl(4.0,44.0,4.5,14.0,11.5)
 car-=box(43.5,9.8,7.3,48,18,16.0)
 shell-=sma
-# External WiFi/BLE antenna bay above battery and beside board, not under PCB.
-# Antenna takes a removable slip-on U sleeve held by end-cap; prevents dangling cable.
-wifi=box(-22.0,-20.3,14.8,42.0,-14.3,15.4)
-wifi+=box(-22,-20.3,14.8,42,-19.8,19.3)+box(-22,-14.8,14.8,42,-14.3,19.3)
-# 5.0mm wide x4.1mm high channel, closed by shell roof at19.5. End stops.
-wifi+=box(-22,-20.3,14.8,-21.4,-14.3,19.3)+box(41.4,-20.3,14.8,42,-14.3,19.3)
-# Lead escapes through a rounded lower slot without pressing the radiator.
-wifi-=xcyl(1.3,-23,3,-17.3,16.7)
-# Sleeve keys onto carriage; flat roof traps it after insertion, cap prevents withdrawal.
-for x in (-23.2,39.2):
-    car+=box(x,-14.6,6.6,x+4,-13.2,14.2)
-    car+=box(x,-20.4,14.0,x+4,-13.2,14.8)
-    car+=box(x,-14.1,14.6,x+4,-13.2,16.3)
-car+=box(-23.2,-20.4,14.6,-22.2,-14.1,17.8)+box(42.2,-20.4,14.6,43.2,-14.1,17.8)
-car-=xcyl(1.4,-24,3,-17.3,16.7)
+# Wi-Fi antenna remains loose in the side space: no sleeve, shelves, or locating tabs.
 save('01_Shell',shell)
 save('02_USB_cap_flexures',cap)
 save('03_Electronics_carriage',car)
 save('04_Board_GPS_keeper',keeper)
-save('06_WiFi_sleeve_FIT_SAMPLE',wifi)
 # Conservative geometry from vendor STEP component bounding boxes. Header pins omitted.
 raw=json.loads((R/'board-components.json').read_text())
 bodies=[]
@@ -195,16 +182,17 @@ hardware['battery']=box(-33.5,-18,-5.5,33.5,18,4.5)
 for name,m in hardware.items():mesh(m).export(V/(name+'.stl'))
 for name,m in parts.items():
     clear(m,battery_void,name+' leaves full V2 battery bay')
-for name,m in [('shell',shell),('cap',cap),('carriage',car),('keeper',keeper),('wifi',wifi)]:
+for name,m in [('shell',shell),('cap',cap),('carriage',car),('keeper',keeper)]:
     clear(m,board,name+' vs board/bracket envelope')
     clear(m,gps,name+' vs GPS model')
-for n,a in [('shell',shell),('cap',cap),('carriage',car),('keeper',keeper),('wifi',wifi)]:
-    for k,b in [('shell',shell),('cap',cap),('carriage',car),('keeper',keeper),('wifi',wifi)]:
+for n,a in [('shell',shell),('cap',cap),('carriage',car),('keeper',keeper)]:
+    for k,b in [('shell',shell),('cap',cap),('carriage',car),('keeper',keeper)]:
         if n<k:clear(a,b,n+' vs '+k)
+clear(xcyl(3.19,44.0,7.0,14.0,11.5),shell,'LoRa 6.4mm port open through nose')
 # Screens match both axes with 0.5mm opening margin, not old guessed offset.
 clear(box(-12.89,-5.7,18.01,9.11,5.7,23),shell,'active screen unoccluded')
-# Cartridge slides from USB end with cap removed and optional antenna attached to cap later.
-assembly=car+keeper+board+gps+wifi+gps_plugs
+# Cartridge slides from USB end; manually guide loose Wi-Fi antenna/coax clear of rails.
+assembly=car+keeper+board+gps+gps_plugs
 for dx in np.linspace(-90,0,181):clear(assembly.translate((float(dx),0,0)),shell,f'cartridge insertion x={dx:.1f}')
 for dx in np.linspace(-75,0,76):clear(battery_void.translate((float(dx),0,0)),shell+car,f'battery insertion x={dx:.1f}')
 # Board loads from USB end; GPS is already installed, keeper added afterward.
@@ -212,7 +200,6 @@ for dx in np.linspace(-60,0,121):clear(board.translate((float(dx),0,0)),car,f'bo
 for dx in np.linspace(-24,0,49):clear(gps.translate((float(dx),0,0)),car,f'GPS insertion x={dx:.1f}')
 for dz in np.linspace(0,25,51):
     clear(keeper.translate((0,0,float(dz))),car+board+gps,'keeper lowering z='+str(dz))
-    clear(wifi.translate((0,0,float(dz))),car+board+gps+keeper,'antenna sleeve lowering z='+str(dz))
 # Cap closing: integral stems clear switches during horizontal insertion.
 for dx in np.linspace(-12,0,25):
     clear(cap.translate((float(dx),0,0)),assembly,f'cap insertion x={dx:.1f}')
@@ -220,8 +207,8 @@ for dx in np.linspace(-12,0,25):
 for y in (-11.5,11.5):
     head=cyl(2.75,11.8,3.0,22.8,y)
     driver=cyl(2.0,14.8,15.0,22.8,y)
-    clear(head,car+keeper+board+gps+wifi,'keeper screw head '+str(y))
-    clear(driver,keeper+board+gps+wifi,'keeper driver access '+str(y))
+    clear(head,car+keeper+board+gps,'keeper screw head '+str(y))
+    clear(driver,keeper+board+gps,'keeper driver access '+str(y))
 for y in (-18.1,18.1):
     head=xcyl(2.75,-40.5,3.0,y,11.0)
     shaft=xcyl(1.5,-37.5,10.0,y,11.0)
@@ -289,7 +276,6 @@ for name,m in hardware.items():mesh(m).export(V/(name+'.stl'))
 scene=tm.Scene()
 colors={'01_Shell':[40,54,65,255],'02_USB_cap_flexures':[238,174,43,255],
 '03_Electronics_carriage':[75,111,128,255],'04_Board_GPS_keeper':[224,144,38,255],
-'06_WiFi_sleeve_FIT_SAMPLE':[80,85,90,255],
 'board':[35,120,78,255],'gps':[190,145,72,255],'battery':[80,137,190,255]}
 for n,m in {**parts,**hardware}.items():
     if n.startswith(('07','08','09','10')):continue

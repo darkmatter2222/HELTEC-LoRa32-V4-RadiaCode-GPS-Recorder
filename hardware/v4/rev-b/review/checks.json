@@ -34,10 +34,6 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "06_WiFi_sleeve_FIT_SAMPLE leaves full V2 battery bay",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "shell vs board/bracket envelope",
       "overlap_mm3": 0.0
     },
@@ -70,18 +66,6 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "wifi vs board/bracket envelope",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "wifi vs GPS model",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "shell vs wifi",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "cap vs shell",
       "overlap_mm3": 0.0
     },
@@ -94,10 +78,6 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "cap vs wifi",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "carriage vs shell",
       "overlap_mm3": 0.0
     },
@@ -106,15 +86,11 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "carriage vs wifi",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper vs shell",
       "overlap_mm3": 0.0
     },
     {
-      "check": "keeper vs wifi",
+      "check": "LoRa 6.4mm port open through nose",
       "overlap_mm3": 0.0
     },
     {
@@ -1834,15 +1810,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=0.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=0.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=0.5",
       "overlap_mm3": 0.0
     },
     {
@@ -1850,15 +1818,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=1.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=1.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=1.5",
       "overlap_mm3": 0.0
     },
     {
@@ -1866,15 +1826,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=2.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=2.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=2.5",
       "overlap_mm3": 0.0
     },
     {
@@ -1882,15 +1834,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=3.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=3.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=3.5",
       "overlap_mm3": 0.0
     },
     {
@@ -1898,15 +1842,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=4.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=4.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=4.5",
       "overlap_mm3": 0.0
     },
     {
@@ -1914,15 +1850,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=5.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=5.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=5.5",
       "overlap_mm3": 0.0
     },
     {
@@ -1930,15 +1858,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=6.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=6.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=6.5",
       "overlap_mm3": 0.0
     },
     {
@@ -1946,15 +1866,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=7.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=7.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=7.5",
       "overlap_mm3": 0.0
     },
     {
@@ -1962,15 +1874,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=8.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=8.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=8.5",
       "overlap_mm3": 0.0
     },
     {
@@ -1978,15 +1882,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=9.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=9.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=9.5",
       "overlap_mm3": 0.0
     },
     {
@@ -1994,15 +1890,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=10.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=10.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=10.5",
       "overlap_mm3": 0.0
     },
     {
@@ -2010,15 +1898,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=11.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=11.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=11.5",
       "overlap_mm3": 0.0
     },
     {
@@ -2026,15 +1906,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=12.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=12.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=12.5",
       "overlap_mm3": 0.0
     },
     {
@@ -2042,15 +1914,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=13.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=13.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=13.5",
       "overlap_mm3": 0.0
     },
     {
@@ -2058,15 +1922,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=14.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=14.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=14.5",
       "overlap_mm3": 0.0
     },
     {
@@ -2074,15 +1930,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=15.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=15.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=15.5",
       "overlap_mm3": 0.0
     },
     {
@@ -2090,15 +1938,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=16.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=16.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=16.5",
       "overlap_mm3": 0.0
     },
     {
@@ -2106,15 +1946,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=17.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=17.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=17.5",
       "overlap_mm3": 0.0
     },
     {
@@ -2122,15 +1954,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=18.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=18.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=18.5",
       "overlap_mm3": 0.0
     },
     {
@@ -2138,15 +1962,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=19.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=19.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=19.5",
       "overlap_mm3": 0.0
     },
     {
@@ -2154,15 +1970,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=20.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=20.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=20.5",
       "overlap_mm3": 0.0
     },
     {
@@ -2170,15 +1978,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=21.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=21.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=21.5",
       "overlap_mm3": 0.0
     },
     {
@@ -2186,15 +1986,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=22.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=22.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=22.5",
       "overlap_mm3": 0.0
     },
     {
@@ -2202,15 +1994,7 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=23.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=23.5",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=23.5",
       "overlap_mm3": 0.0
     },
     {
@@ -2218,23 +2002,11 @@
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=24.0",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=24.5",
       "overlap_mm3": 0.0
     },
     {
-      "check": "antenna sleeve lowering z=24.5",
-      "overlap_mm3": 0.0
-    },
-    {
       "check": "keeper lowering z=25.0",
-      "overlap_mm3": 0.0
-    },
-    {
-      "check": "antenna sleeve lowering z=25.0",
       "overlap_mm3": 0.0
     },
     {

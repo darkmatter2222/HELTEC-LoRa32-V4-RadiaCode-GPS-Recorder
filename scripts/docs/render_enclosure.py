@@ -4,7 +4,7 @@ import subprocess,shutil,runpy
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
 rev=ROOT/'hardware/v4/rev-b'
-subprocess.run(['blender','-b','-t','4','--python',str(rev/'render.py')],check=True)
+subprocess.run(['blender','-b','-t','4','--python-exit-code','1','--python',str(rev/'render.py')],check=True)
 for p in (rev/'review').glob('*.png'):
     im=Image.open(p).convert('RGB');im.quantize(colors=256).save(p,optimize=True)
 for name,dest in [('closed','case-render'),('rear','case-rear')]:

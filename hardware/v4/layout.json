@@ -31,11 +31,16 @@
   ],
   "button_rest_gap_mm": 0.3,
   "button_stop_travel_mm": 0.6,
-  "wifi_channel_mm": [
-    62.8,
-    5.0,
-    4.1
-  ],
   "wifi_actual_dimensions_confirmed": false,
-  "generator": "rev-b/build.py"
+  "generator": "rev-b/build.py",
+  "wifi_retention": "None: loose antenna in side space; sleeve and supports removed",
+  "lora_port": {
+    "diameter_mm": 6.4,
+    "open_through_hole": true,
+    "center_y_mm": 14,
+    "center_z_mm": 11.5
+  },
+  "button_web_width_mm": 3.6,
+  "button_root_width_mm": 4.8,
+  "button_face_thickness_mm": 1.6
 }

@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,base64
 R=Path(__file__).resolve().parent
-names={'shell':'01_Shell','cap':'02_USB_cap_flexures','carriage':'03_Electronics_carriage','keeper':'04_Board_GPS_keeper','wifi':'06_WiFi_sleeve_FIT_SAMPLE'}
+names={'shell':'01_Shell','cap':'02_USB_cap_flexures','carriage':'03_Electronics_carriage','keeper':'04_Board_GPS_keeper'}
 blobs={n:base64.b64encode((R/'STL'/(f+'.stl')).read_bytes()).decode() for n,f in names.items()}
 blobs.update({n:base64.b64encode((R/'review'/(n+'.stl')).read_bytes()).decode() for n in ('board','gps','battery')})
 html='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V4 Rev B — assembly review</title>
@@ -18,14 +18,14 @@ mat3 Y(float a){float s=sin(a),c=cos(a);return mat3(c,0,-s,0,1,0,s,0,c);}
 void main(){mat3 r=X(ax)*Y(ay);vec3 v=r*(p+offset-center);N=r*n;gl_Position=vec4(v*scale,1.);}`);
 shader(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 N;uniform vec3 color;void main(){vec3 n=normalize(N);float l=.42+.43*max(0.,dot(n,normalize(vec3(-.4,.6,1.))))+.15*abs(n.y);gl_FragColor=vec4(color*l,1.);}`);
 gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
-const colors={shell:[.22,.32,.41],cap:[.94,.64,.18],carriage:[.43,.62,.71],keeper:[.94,.64,.18],wifi:[.15,.16,.18],board:[.14,.56,.34],gps:[.84,.65,.36],battery:[.24,.56,.82]};
+const colors={shell:[.22,.32,.41],cap:[.94,.64,.18],carriage:[.43,.62,.71],keeper:[.94,.64,.18],board:[.14,.56,.34],gps:[.84,.65,.36],battery:[.24,.56,.82]};
 const parts=Object.entries(data).map(([name,b64])=>{let a=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)),d=new DataView(a.buffer),count=d.getUint32(80,true),v=new Float32Array(count*18),min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];for(let i=0;i<count;i++){let q=84+i*50;for(let j=0;j<3;j++)for(let k=0;k<3;k++){let p=d.getFloat32(q+12+j*12+k*4,true);v[i*18+j*6+k]=p;v[i*18+j*6+3+k]=d.getFloat32(q+k*4,true);min[k]=Math.min(min[k],p);max[k]=Math.max(max[k],p)}}let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);return{name,buffer,count:count*3,min,max}});
-const stages=[['Closed','The cap captures the cartridge; the GPS patch faces +Z. The battery has its own original-size channel.'],['Exploded','Separate shell, populated rail carriage, battery, and integral-button end cap. Electronics envelopes are not printed parts.'],['1 · GPS','Load GPS from its open rail entrance while the main board and keeper are absent. The ceramic passes clear of the fixed rear lip.'],['2 · Main board','Slide the main board in from the USB end. The stock display bracket stays attached.'],['3 · Keeper','Connect the harness with both boards seated, then lower the keeper and tighten its two screws. Seat the antenna sleeve on its stops.'],['4 · Cartridge','Slide the populated carriage into the shell from the USB end. Route and inspect flexible leads by hand.'],['5 · Battery','Slide the battery through its separate 69 × 37 × 11 mm channel. Route the sideways lead into the front service gallery.'],['6 · End cap','Close the USB cap last. The button stems clear the switches at rest; overtravel shoulders prevent excessive travel.']];
+const stages=[['Closed','The cap captures the cartridge; the GPS patch faces +Z. The battery has its own original-size channel.'],['Exploded','Separate shell, populated rail carriage, battery, and integral-button end cap. Electronics envelopes are not printed parts.'],['1 · GPS','Load GPS from its open rail entrance while the main board and keeper are absent. The ceramic passes clear of the fixed rear lip.'],['2 · Main board','Slide the main board in from the USB end. The stock display bracket stays attached.'],['3 · Keeper','Connect the harness with both boards seated, then lower the keeper and tighten its two screws. Leave the Wi-Fi antenna loose in the side space, clear of rails and button stems.'],['4 · Cartridge','Slide the populated carriage into the shell from the USB end. Route and inspect flexible leads by hand.'],['5 · Battery','Slide the battery through its separate 69 × 37 × 11 mm channel. Route the sideways lead into the front service gallery.'],['6 · End cap','Close the USB cap last. The button stems clear the switches at rest; overtravel shoulders prevent excessive travel.']];
 let stage=0,ax=-.9,ay=.55,zoom=1;const input=document.querySelector('input');
-function placement(n,t){let off=[0,0,0],hide=false;if(stage===1){off=({shell:[0,63,0],cap:[-30,0,0],board:[0,0,25],gps:[0,0,30],keeper:[0,0,43],wifi:[0,0,22],battery:[0,0,-25]})[n]||off}
+function placement(n,t){let off=[0,0,0],hide=false;if(stage===1){off=({shell:[0,63,0],cap:[-30,0,0],board:[0,0,25],gps:[0,0,30],keeper:[0,0,43],battery:[0,0,-25]})[n]||off}
 if(stage===2){hide=!['carriage','gps'].includes(n);if(n==='gps')off[0]=-24*(1-t)}
 if(stage===3){hide=!['carriage','gps','board'].includes(n);if(n==='board')off[0]=-60*(1-t)}
-if(stage===4){hide=['shell','cap','battery'].includes(n);if(['keeper','wifi'].includes(n))off[2]=25*(1-t)}
+if(stage===4){hide=['shell','cap','battery'].includes(n);if(['keeper'].includes(n))off[2]=25*(1-t)}
 if(stage===5){hide=['cap','battery'].includes(n);if(n!=='shell')off[0]=-90*(1-t)}
 if(stage===6){hide=n==='cap';if(n==='battery')off[0]=-75*(1-t)}
 if(stage===7&&n==='cap')off[0]=-12*(1-t);return {off,hide}}

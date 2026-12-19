@@ -5,7 +5,7 @@ The original top-loading tray was rejected after the owner's physical trial. Its
 **91 × 45 × 31.5 mm body.** Compared with the V2's 75 × 41 × 29 mm shell, the extra space accommodates the GPS outside the main-board footprint, the separate Wi-Fi radiator, plugged-in connectors and wire bends. The rear remains flush. No change to the installed windshield ball or split jaws; print the new device cradle.
 
 ![Revision B assembled](rev-b/review/closed.png)
-![Guided carriage, separate antenna sleeve, and integral-button end cap](rev-b/review/carriage.png)
+![Guided board/GPS carriage and reinforced integral-button end cap](rev-b/review/carriage.png)
 
 ## Start here
 
@@ -23,16 +23,21 @@ The original top-loading tray was rejected after the owner's physical trial. Its
 |---|---|
 | `01_Shell` | Side-loading shell with continuous battery channel and cartridge runners; GPS nose on the bed |
 | `02_USB_cap_flexures` | Two integral button flexures, travel stops, wire gallery and end capture; button face on the bed |
-| `03_Electronics_carriage` | Main-board and GPS guides, keeper seats and antenna-sleeve locating supports; floor on bed |
+| `03_Electronics_carriage` | Main-board and GPS guides and keeper seats; floor on bed |
 | `04_Board_GPS_keeper` | Captures exposed PCB ends without touching GPS ceramic; feet on bed, support the raised crossbar |
-| `06_WiFi_sleeve_FIT_SAMPLE` | Captured nonmetallic side channel; **usable 62.8 mm long × 5.0 mm wide × 4.1 mm high under the shell roof**; check the actual heat-shrink radiator first |
 | `07_Device_cradle` | Replaces the device cradle only; retains original ball socket interface, jaws and keeper |
 | `08_Rail_channel_020/030/040`, `09_Carriage_runner_gauge` | Real carriage profile with 0.20/0.30/0.40 mm clearance choices; establish printer fit before full-size parts |
 | `10_M3_insert_coupon` | 4.0/4.2/4.4 mm pilots left-to-right; choose to match the actual insert brand |
 
-Begin with 0.20 mm layers, a 0.4 mm nozzle, four walls, and at least five top/bottom layers for a PLA bench trial. The 0.8 mm flexures must have four sound layers and no support scars. Apply local support under the carriage's two antenna-support shelves and the keeper crossbar. Keep supports out of slide grooves and off flexure beams. The shell's nose-down orientation keeps its long rails vertical; inspect window bridges and the battery-stop transition in the slicer. The provided orientations are geometry exports, **not a printer-specific sliced profile**.
+Begin with 0.20 mm layers, a 0.4 mm nozzle, four walls, and at least five top/bottom layers for a PLA bench trial. The 0.8 mm flexures must have four sound layers and no support scars. Apply local support under the keeper crossbar. Keep supports out of slide grooves and off flexure beams. The shell's nose-down orientation keeps its long rails vertical; inspect window bridges and the battery-stop transition in the slicer. The provided orientations are geometry exports, **not a printer-specific sliced profile**.
 
 Chamfer/deburr insertion edges gently. If the 0.30 gauge binds, correct printer flow/elephant-foot compensation or adjust the generator clearances; do not force the electronics. If it is loose, select the smaller clearance and verify on the coupon. Small captured pads on the USB-cap stop lands remove residual axial play without loading the screen or antenna; fit them to the actual printed clearance, not by crushing the battery.
+
+The Wi-Fi antenna stays **loose in the side space**; there is no antenna sleeve or supporting shelf. Guide the antenna and coax by hand during assembly so they do not enter the slide rails, button mechanism, GPS patch area, or cap seam.
+
+The buttons retain 0.8 mm spring webs for compliance, widened from 2.4 to **3.6 mm**, with flared **4.8 mm roots** and **1.6 mm button faces**. Switch centers and 0.30 mm rest gaps are unchanged; mechanical stops limit travel to 0.60 mm. These dimensions improve the supporting geometry but do not establish printed fatigue life.
+
+![Open LoRa bulkhead hole at the GPS end](rev-b/review/lora-port.png)
 
 ## Hardware
 
@@ -42,7 +47,7 @@ Chamfer/deburr insertion edges gently. If the 0.30 gauge binds, correct printer 
 | PCB/GPS keeper | Two M3 × 5 socket-head screws; two of the same M3 inserts; **do not substitute longer screws above the battery** |
 | Device cradle | Original four M4 × 16 socket heads, washers and M4 L6 D6 inserts; original upper/lower jaws and windshield ball |
 | Cradle keeper | Reuse the original keeper and its M3 pivot hardware, following the [Rev02 instructions](../legacy-mount-rev02/README.md) |
-| Optional LoRa | Existing SMA pigtail/nut/washer only after gauge check; 6.4 mm pilot with a 0.6 mm membrane, nominal internal body allowance 8 mm diameter × 4.5 mm long |
+| Optional LoRa | Existing SMA pigtail/nut/washer only after gauge check; open 6.4 mm through-hole, no drilling required, nominal internal body allowance 8 mm diameter × 4.5 mm long |
 
 Install all inserts before loading electronics. Confirm the actual screw/insert lengths before tightening. The existing V2 clamp hardware remains unchanged. Do not use the old V2 cradle print plate for the larger V4 case.
 
