@@ -95,6 +95,8 @@ for filename,expected in {
 # with an antenna attached is a hardware check, not assumed here.
 for f in ('03_Slide.stl','04_Keeper.stl'):
     assert ((base+bezel)^load(legacy/f)).volume()<.001,'Cradle collision: '+f
+# Continuous 2 mm rear wall: no pockets or protrusions on the case back.
+assert (box(-37.5,-20.5,-10,37.5,20.5,-8)-base).volume()<1e-5, 'Rear wall is not flush'
 save('01_V4_tray_PROTOTYPE',base)
 save('02_V4_bezel_PROTOTYPE',bezel)
 scene=tm.Scene()

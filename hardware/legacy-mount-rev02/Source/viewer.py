@@ -35,7 +35,7 @@ const presets=[
 ['Mounted',-.37,-.94,169,'Slide in from the right, USB end first. Close the yellow keeper across the lid. The four corner tabs capture the bezel.'],
 ['Remove',-.45,-.57,212,'Unplug USB. Rotate the keeper toward the screen, then slide the tracker to the right. Move the slider to see both steps.'],
 ['Pocket',-.54,-.61,104,'The case keeps the original board guides and battery cavity. The artwork is flush with the outer walls.'],
-['Back',2.75,.36,109,'Both long sides carry the project label. The rear is flat and the four magnet recesses are filled.'],
+['Back',2.75,.36,109,'Both long sides carry the project label. The rear is a continuous flat surface.'],
 ['Joint',-.37,-2.05,194,'Exploded view. The two jaws close behind the ball with four rear-entry M4 × 16 screws and brass inserts. The long stem and glass pad print in one piece.'],
 ['Keeper',-.26,-1.33,111,'Watch the yellow keeper rotate around the M3 pivot. Tighten the pivot after locking it.']];
 function choose(i){mode=i;let [name,x,y,r,note]=presets[i];ax=x;ay=y;span=r;info.textContent=note;slider.value=i===1?110:0;document.querySelector('aside').style.display=[2,3,4].includes(i)?'none':'flex';document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));draw()}

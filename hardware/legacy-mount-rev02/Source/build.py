@@ -56,13 +56,8 @@ def trefoil(r):
 def stripes(x,y):
     return unary_union([shift(Polygon([(-1.5,-2.5),(.4,-2.5),(2,2.5),(.1,2.5)]),x+i*3.15,y) for i in (-1,0,1)])
 case,lid=original('case'),original('lid')
-# Restore the planar back. The four old magnet recesses stop at Z -6.85.
-stock=case
-case=(case+cube(-28.4,-17,-10,29.35,17,-6.55)).simplify(.000001)
-added=(case-stock).decompose()
-assert len(added)==4 and all(abs(a.bounding_box()[5]+6.85)<.001 for a in added)
-assert (stock-case).volume()<1e-6
-print('Four recesses filled, added mm3',round(case.volume()-stock.volume(),2))
+# Reference shell already has a continuous planar rear face.
+assert (cube(-28.4,-17,-10,29.35,17,-6.55)-case).volume()<1e-4
 # Flush 0.8 mm graphics, with no protrusion beyond the proven dimensions.
 badge=(disk(9.55)-trefoil(8.05)).union(disk(10.9)-disk(10.25))
 for sign in [-1,1]:

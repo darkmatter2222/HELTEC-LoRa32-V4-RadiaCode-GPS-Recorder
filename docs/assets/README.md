@@ -4,6 +4,7 @@ All case images are rendered from this repository's actual meshes. They show the
 
 | Asset | Source |
 |---|---|
+| `case-rear.png` | Rear view showing the continuous flush V4 back wall |
 | `hero.png`, `case-render.png` | Blender orthographic render of V4 tray, bezel, plungers and electronics envelopes |
 | `enclosure-gallery.png` | Closed, exploded, and original-mount views; existing Rev02 mount meshes unchanged |
 | `packing-plan.png` | Dimensioned study from `hardware/v4/render_layout.py` |

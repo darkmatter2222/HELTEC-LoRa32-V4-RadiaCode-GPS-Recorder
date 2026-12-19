@@ -4,6 +4,10 @@ Do not order a final print from these files yet. The battery rating is confirmed
 
 The main enclosure retains the previous 75 × 41 × 29 mm envelope and chamfered front edges so the existing Rev02 slide cradle can be reused. The LoRa boss is enabled by default; set `lora_mount` false for the version without it. It adds 3 mm at the insertion end (78 mm maximum length including boss), excluding the actual antenna. The ball remains 25 mm; socket 25.3 mm; clamp holes 41 × 19 mm. Frozen windshield and jaw STL hashes are checked by the generator. Do not scale them.
 
+The rear face is a continuous, flat 2 mm wall with no four-square mounting features. The generator verifies that wall. The installed ball and jaws remain unchanged.
+
+![Flush rear face of the V4 enclosure](../../docs/assets/case-rear.png)
+
 ## Packaging
 
 - Battery at the rear, below a removable 1 mm deck. Keep leads out of clamp and screw paths. Nominal pack has 1 mm vertical space to the deck; this is not enough to excuse an oversized or swollen pack.

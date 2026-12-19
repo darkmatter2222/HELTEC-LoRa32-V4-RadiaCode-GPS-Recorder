@@ -44,7 +44,7 @@ A compact, battery-powered recorder for **RadiaCode measurements and GPS tracks*
 
 **Body: 75 × 41 × 29 mm. With optional LoRa boss: 78 × 41 × 29 mm.** Dimensions exclude the external antenna and car dock. Gold is the bezel/GPS envelope, green the board envelope, and blue the battery envelope. Colors illustrate parts; they are not a required print scheme.
 
-The case adds a captive **USER plunger**, recessed **RESET plunger**, removable electronics deck, battery space, and an optional SMA bulkhead opening with a blanking plug. The stock display bracket and Wi-Fi/BLE FPC antenna remain assembled.
+The back is flush, with a continuous 2 mm rear wall. The case adds a captive **USER plunger**, recessed **RESET plunger**, removable electronics deck, battery space, and an optional SMA bulkhead opening with a blanking plug. The stock display bracket and Wi-Fi/BLE FPC antenna remain assembled.
 
 | Explore the CAD | Contents |
 |---|---|
@@ -55,7 +55,9 @@ The case adds a captive **USER plunger**, recessed **RESET plunger**, removable 
 | [Original Rev02 mount](hardware/legacy-mount-rev02) | Preserved ball, jaws, slide, keeper, source, and original print plates |
 
 <details>
-<summary><strong>Packing plan, fit assumptions, and fasteners</strong></summary>
+<summary><strong>Flush back, packing plan, fit assumptions, and fasteners</strong></summary>
+
+![Continuous flush rear face of the case](docs/assets/case-rear.png)
 
 ![Dimensioned internal packing study](docs/assets/packing-plan.png)
 

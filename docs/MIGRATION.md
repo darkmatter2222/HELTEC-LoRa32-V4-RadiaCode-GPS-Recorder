@@ -14,7 +14,7 @@ Use the existing repository's `main` snapshot at **f62fbaec112f8583b442f96c13011
 
 Reviewed: repository tree and branches, build configuration, partition table, board configuration, GPS implementation, display/input implementation, recording and upload paths, RadiaCode integration points, delivery helpers, API route/receipt contract, release workflow, agent instructions, and car acceptance runbook. This is a migration assessment, not a line-by-line security audit or a completed firmware build.
 
-**The car mount files were found.** The current repository contains the older case/lid/MagSafe meshes. The later windshield mount is in the saved **Tracker-Rev02.zip** package, including editable `Source/build.py`, assembly documentation, STL parts, and 3MF print plates. That package was downloaded and inspected; its relevant STL bounds were checked directly.
+**The car mount files were found.** The repository retains the older V2 case/lid reference meshes, with a flush rear face. The later windshield mount is in the saved **Tracker-Rev02.zip** package, including editable `Source/build.py`, assembly documentation, STL parts, and 3MF print plates. That package was downloaded and inspected; its relevant STL bounds were checked directly.
 
 ## 2. Hardware facts and remaining identification
 
