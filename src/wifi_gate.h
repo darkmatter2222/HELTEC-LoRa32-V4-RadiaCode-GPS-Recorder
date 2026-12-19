@@ -15,6 +15,7 @@
 #pragma once
 #include <stdint.h>
 #include <stddef.h>
+#include <math.h>
 
 namespace wgate {
 
@@ -35,9 +36,8 @@ namespace wgate {
 // it can come up at this charge level, the same level sustains it, so the
 // re-block point sits a few tens of mV below the release point.
 //
-// Note on the charge current: a *charging* cell reads HIGHER than its resting
-// OCV because of the IR drop, so "charging" is deliberately NOT used to widen
-// the gate — the number is already optimistic while current is flowing.
+// Battery-only latch. UploadPowerGate below adds a separate charging override;
+// that override never primes this battery latch.
 inline bool vbatGateOk(float vbatV, bool gateWasOpen, float onV, float offV) {
     if (!(vbatV > 0.0f)) return true;             // unmeasured -> don't block
     if (gateWasOpen)     return !(vbatV <= offV); // stay open until the floor
@@ -62,8 +62,34 @@ inline bool voltageRising(float prevV, float curV, float minDeltaV) {
 // cycle. Returns the new run length of consecutive rising samples; `charging`
 // is true once `runNeeded` consecutive rises have been seen.
 inline uint32_t chargeRun(uint32_t prevRun, bool rising) {
-    return rising ? (prevRun + 1u) : 0u;
+    return rising ? (prevRun == UINT32_MAX ? prevRun : prevRun + 1u) : 0u;
 }
+
+// Shared production/simulation policy. Charging is inferred from consecutive
+// voltage rises, NOT USB presence or the charger's hardware status pin.
+// A flat/falling sample revokes the override on the next upload-cycle check.
+struct UploadPowerGate {
+    bool batteryOpen = false;
+    bool charging = false;
+    float previousVoltage = -1.0f;
+    uint32_t risingRun = 0;
+
+    bool update(float voltage, float onV, float offV,
+                float riseV, uint32_t risesNeeded) {
+        if (!isfinite(voltage) || !(voltage > 0.0f)) {
+            batteryOpen = charging = false;
+            previousVoltage = -1.0f;
+            risingRun = 0;
+            return false; // preserve production's fail-closed ADC behavior
+        }
+        risingRun = chargeRun(risingRun,
+                              voltageRising(previousVoltage, voltage, riseV));
+        previousVoltage = voltage;
+        charging = risesNeeded > 0 && risingRun >= risesNeeded;
+        batteryOpen = vbatGateOk(voltage, batteryOpen, onV, offV);
+        return batteryOpen || charging;
+    }
+};
 
 // ---------------------------------------------------------------------------
 // Per-cycle Wi-Fi connect budget

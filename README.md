@@ -181,6 +181,14 @@ The serial `MEM` command reports internal free/minimum/largest-block memory, PSR
 
 </details>
 
+## Uploading while charging
+
+Firmware **4.0.0-alpha.2** allows an upload cycle when charging is inferred, even below the normal 3.60 V upload threshold. Without detected charging, the battery-only gate opens at 3.60 V and closes at 3.45 V or below. Charging permission never primes that battery-only latch.
+
+The current hardware integration infers charging from **two consecutive voltage increases of at least 10 mV**, evaluated at upload-cycle checks. At the default 60-second cadence, a steady charging ramp typically needs three observations (about two minutes). A flat/falling reading clears the override at the next check; invalid readings block uploads. This is **not direct USB detection**: slow or flat charging may not qualify, and voltage recovery after a load change can resemble charging. A USB cable alone does not guarantee the override. Hardware validation remains required.
+
+Use serial `WIFISTAT` to inspect `gate`, `vbat`, `chg` and `skip`. A failed or blocked upload keeps its recordings queued. See [charging-gate validation](docs/validation/charging-upload-gate.md).
+
 ## Native tailnet uploads
 
 The extra memory makes a native integration worth testing. This project uses **[MicroLink](https://github.com/CamM2325/microlink)**, a third-party Tailscale-compatible ESP-IDF component, rather than the official desktop/Linux client. It is **experimental and disabled by default**.
@@ -201,8 +209,8 @@ Follow [the tailnet setup guide](docs/TAILNET.md) for provisioning, endpoint con
 
 | Check | Recorded local result |
 |---|---|
-| V4 firmware, tailnet off / on | Both builds pass |
-| Native logic | 242 cases across 18 suites; no failures |
+| V4 firmware | Alpha.2 default configuration builds; initial port also built with tailnet enabled |
+| Native logic | 250 cases across 18 suites; no failures |
 | Simulated ingest | 23 tests pass, including firmware-generated CSV replay; no skips |
 | Qualification helpers | 14 tests pass |
 | Viewer trace checks | Success, failure, and privacy checks pass |

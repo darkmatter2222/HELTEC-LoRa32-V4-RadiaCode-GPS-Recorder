@@ -12,3 +12,12 @@ Host compilation and geometry checks do not constitute a hardware release.
 8. Preserve the windshield ball/jaws. Check fastener engagement, secure retention, visibility, GPS reception and parked-car temperatures with a suitable material and battery limits.
 
 Initial local validation outcomes are recorded in the migration pull request. No device, vehicle, real tailnet or physical print was accessible during preparation.
+
+## Charging upload gate (4.0.0-alpha.2)
+
+- Use a meter and serial `WIFISTAT` to check the voltage estimate against the pack.
+- Below 3.60 V, confirm two consecutive >=10 mV increases permit an upload cycle.
+- Stop charging before the battery-only gate ever reaches 3.60 V. On the next flat/falling sample, confirm the upload override clears and new pending recordings remain queued.
+- Separately verify battery-only hysteresis: open at 3.60 V, retain eligibility above 3.45 V, close at or below 3.45 V.
+- Test slow/flat charging, charge completion, load-removal voltage recovery and unplug during a long transfer. The detector is a voltage-trend inference evaluated per upload cycle; it is not proof of USB presence and does not immediately interrupt an in-progress upload.
+- Confirm no unexpected resets and successful receipt verification while BLE/GPS recording continues. Direct external-power sensing remains a separate hardware integration task.

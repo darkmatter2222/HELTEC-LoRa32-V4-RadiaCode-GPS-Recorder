@@ -147,10 +147,11 @@ constexpr uint32_t SD_SPI_HZ    = 20000000;     // 20 MHz; back off to 4 MHz on 
 // ---------------- App ---------------------------------------------------------
 constexpr uint32_t UI_TICK_MS = 100;
 constexpr uint32_t HEARTBEAT_MS = 3000;
-constexpr const char* FW_VERSION = "4.0.0-alpha.1";
+constexpr const char* FW_VERSION = "4.0.0-alpha.2";
 
 // ---------------- Battery / Wi-Fi safety gate (v0.4.2, hysteresis v2.3) ------
-// Skip the Wi-Fi upload cycle entirely if VBAT is below this threshold (V).
+// Without detected charging, apply the battery-only hysteresis below.
+// Two consecutive rises allow an upload cycle even below the release voltage.
 // The Wi-Fi PA pulls 200-400 mA spikes during scan/associate; on a partially
 // discharged battery those spikes collapse the rail and trigger a brown-out
 // reset. 3.60 V is well above the BMS cutoff but below "fresh off charger",
@@ -166,10 +167,11 @@ constexpr const char* FW_VERSION = "4.0.0-alpha.1";
 constexpr float    VBAT_MIN_FOR_WIFI = 3.60f;   // release (open) level
 constexpr float    VBAT_GATE_FLOOR   = 3.45f;  // re-block level (must be < open)
 
-// Charge/discharge trend, used only for diagnostics (`chg=1` in the serial log
-// and WIFISTAT). A rise of >= VBAT_CHARGE_DELTA_V, VBAT_CHARGE_RUN times in a
-// row, is reported as "charging". 10 mV is well above the 12-bit ADC noise on
-// the divider (a 4-sample average of ~0.85 V sits near 1 LSB = 0.2 mV * 5.05).
+// Charge trend controls a separate upload override (`chg=1` in WIFISTAT).
+// This is voltage-trend inference, not direct USB/charger detection.
+// A rise of >= VBAT_CHARGE_DELTA_V, VBAT_CHARGE_RUN times in a
+// row permits uploads. Flat/falling readings clear it at the next cycle.
+// This dead band is inherited; validate ADC calibration/noise on the V4.
 constexpr float    VBAT_CHARGE_DELTA_V = 0.010f;
 constexpr uint8_t  VBAT_CHARGE_RUN     = 2;
 

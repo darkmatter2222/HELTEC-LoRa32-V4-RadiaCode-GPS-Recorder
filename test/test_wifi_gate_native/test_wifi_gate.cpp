@@ -480,9 +480,78 @@ void test_phase_sequence_tables(void) {
     }
 }
 
+void test_upload_power_charging_bypasses_voltage_threshold(void) {
+    wgate::UploadPowerGate p;
+    TEST_ASSERT_FALSE(p.update(3.30f, ON_V, OFF_V, DEADB, 2));
+    TEST_ASSERT_FALSE(p.update(3.32f, ON_V, OFF_V, DEADB, 2));
+    TEST_ASSERT_TRUE(p.update(3.34f, ON_V, OFF_V, DEADB, 2));
+    TEST_ASSERT_TRUE(p.charging);
+    TEST_ASSERT_FALSE(p.batteryOpen);
+}
+void test_upload_power_unplug_does_not_inherit_charging_latch(void) {
+    wgate::UploadPowerGate p;
+    p.update(3.48f, ON_V, OFF_V, DEADB, 2);
+    p.update(3.50f, ON_V, OFF_V, DEADB, 2);
+    TEST_ASSERT_TRUE(p.update(3.52f, ON_V, OFF_V, DEADB, 2));
+    // Above 3.45 but below 3.60: charging must not prime battery hysteresis.
+    TEST_ASSERT_FALSE(p.update(3.51f, ON_V, OFF_V, DEADB, 2));
+    TEST_ASSERT_FALSE(p.charging);
+    TEST_ASSERT_FALSE(p.batteryOpen);
+}
+void test_upload_power_flat_clears_override_and_requires_requalification(void) {
+    wgate::UploadPowerGate p;
+    p.update(3.30f, ON_V, OFF_V, DEADB, 2);
+    p.update(3.32f, ON_V, OFF_V, DEADB, 2);
+    TEST_ASSERT_TRUE(p.update(3.34f, ON_V, OFF_V, DEADB, 2));
+    TEST_ASSERT_FALSE(p.update(3.34f, ON_V, OFF_V, DEADB, 2));
+    TEST_ASSERT_FALSE(p.update(3.36f, ON_V, OFF_V, DEADB, 2));
+    TEST_ASSERT_TRUE(p.update(3.38f, ON_V, OFF_V, DEADB, 2));
+}
+void test_upload_power_retains_battery_only_hysteresis(void) {
+    wgate::UploadPowerGate p;
+    TEST_ASSERT_TRUE(p.update(3.60f, ON_V, OFF_V, DEADB, 2));
+    TEST_ASSERT_TRUE(p.update(3.50f, ON_V, OFF_V, DEADB, 2));
+    TEST_ASSERT_FALSE(p.update(3.45f, ON_V, OFF_V, DEADB, 2));
+    TEST_ASSERT_FALSE(p.update(3.46f, ON_V, OFF_V, DEADB, 2));
+    TEST_ASSERT_FALSE(p.update(3.46f, ON_V, OFF_V, DEADB, 2));
+}
+void test_upload_power_invalid_sample_clears_all_state(void) {
+    const float invalid[] = {-1.0f, 0.0f, NAN, INFINITY};
+    for (float v : invalid) {
+        wgate::UploadPowerGate p;
+        p.update(3.60f, ON_V, OFF_V, DEADB, 2);
+        p.update(3.62f, ON_V, OFF_V, DEADB, 2);
+        p.update(3.64f, ON_V, OFF_V, DEADB, 2);
+        TEST_ASSERT_FALSE(p.update(v, ON_V, OFF_V, DEADB, 2));
+        TEST_ASSERT_FALSE(p.charging);
+        TEST_ASSERT_FALSE(p.batteryOpen);
+        TEST_ASSERT_FALSE(p.update(3.50f, ON_V, OFF_V, DEADB, 2));
+    }
+}
+void test_upload_power_noise_cannot_qualify_charging(void) {
+    wgate::UploadPowerGate p;
+    const float noise[] = {3.40f, 3.405f, 3.409f, 3.40f, 3.42f, 3.42f};
+    for (float v : noise) {
+        TEST_ASSERT_FALSE(p.update(v, ON_V, OFF_V, DEADB, 2));
+        TEST_ASSERT_FALSE(p.charging);
+    }
+}
+void test_charge_run_saturates(void) {
+    TEST_ASSERT_EQUAL_UINT32(UINT32_MAX, wgate::chargeRun(UINT32_MAX, true));
+    TEST_ASSERT_EQUAL_UINT32(0, wgate::chargeRun(UINT32_MAX, false));
+}
+
 // ---------------------------------------------------------------------------
 int main(int, char**) {
     UNITY_BEGIN();
+    RUN_TEST(test_upload_power_charging_bypasses_voltage_threshold);
+    RUN_TEST(test_upload_power_unplug_does_not_inherit_charging_latch);
+    RUN_TEST(test_upload_power_flat_clears_override_and_requires_requalification);
+    RUN_TEST(test_upload_power_retains_battery_only_hysteresis);
+    RUN_TEST(test_upload_power_invalid_sample_clears_all_state);
+    RUN_TEST(test_upload_power_noise_cannot_qualify_charging);
+    RUN_TEST(test_charge_run_saturates);
+
 
     RUN_TEST(test_gate_unmeasured_passes);
     RUN_TEST(test_gate_opens_at_threshold);

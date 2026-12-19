@@ -648,18 +648,14 @@ bool WifiUploader::uploadOne(const String& filename, const String& sessionId, si
 
 bool WifiUploader::vbatGateAllows() {
     const float vbat = trackerLastVbat();
-    const bool  ok   = vbat > 0.f && wgate::vbatGateOk(vbat, vbatGateOpen_,
-                                          cfg::VBAT_MIN_FOR_WIFI,
-                                          cfg::VBAT_GATE_FLOOR);
-    // 60 s between cycles; the charger's CC phase moves a 1S cell ~20 mV/min,
-    // so the 10 mV dead band separates "rising" from ADC noise cleanly.
-    const bool rising = wgate::voltageRising(vbatPrev_, vbat, cfg::VBAT_CHARGE_DELTA_V);
-    chargeRun_ = wgate::chargeRun(chargeRun_, rising);
-    vbatPrev_  = vbat;
-    charging_  = (uint8_t)(chargeRun_ >= (uint32_t)cfg::VBAT_CHARGE_RUN ? 1u : 0u);
+    const bool ok = powerGate_.update(vbat, cfg::VBAT_MIN_FOR_WIFI,
+                                      cfg::VBAT_GATE_FLOOR,
+                                      cfg::VBAT_CHARGE_DELTA_V,
+                                      cfg::VBAT_CHARGE_RUN);
+    charging_ = powerGate_.charging ? 1u : 0u;
 
     if (ok != vbatGateOpen_) {
-        Serial.printf("[WIFI] gate %s vbat=%.2fV (opens>=%.2fV closes<=%.2fV) chg=%u\n",
+        Serial.printf("[WIFI] gate %s vbat=%.2fV (opens>=%.2fV closes<=%.2fV; charging override) chg=%u\n",
                       ok ? "OPEN" : "CLOSED", (double)vbat,
                       (double)cfg::VBAT_MIN_FOR_WIFI, (double)cfg::VBAT_GATE_FLOOR,
                       (unsigned)charging_);
@@ -704,7 +700,8 @@ uint32_t WifiUploader::runOnce() {
     size_t pendingBytes = 0;
     for (const auto& p : pending) pendingBytes += p.sizeBytes;
 
-    // v0.4.2 / v2.3: VBAT gate with hysteresis. The Wi-Fi PA spikes (200-400
+    // Battery-only gate with a separate inferred-charging override.
+    // The Wi-Fi PA spikes (200-400
     // mA) collapse a weak battery rail and brown-out the MCU mid-cycle, leading
     // to reboots every 1-2 minutes on a partially discharged pack. Recording
     // (BLE + GPS, ~80 mA steady) is fine; only the radio is risky. Skip the

@@ -57,8 +57,7 @@ struct Sim {
 
     // --- latched state, matching WifiUploader members ---
     bool     gateOpen   = false;
-    float    vbatPrev   = -1.0f;
-    uint32_t chargeRunN = 0;
+    wgate::UploadPowerGate powerGate;
     uint8_t  charging   = 0;
     uint32_t uploaded   = 0;
     uint32_t failed     = 0;
@@ -111,11 +110,8 @@ struct Sim {
         setPhase(wgate::backoffMultiplier(consec) > 1 ? 2 : 1);
 
         // ---- gate (vbatGateAllows) ----------------------------------------
-        const bool ok = wgate::vbatGateOk(vbat, gateOpen, ON_V, OFF_V);
-        const bool rising = wgate::voltageRising(vbatPrev, vbat, DEADB);
-        chargeRunN = wgate::chargeRun(chargeRunN, rising);
-        vbatPrev   = vbat;
-        charging   = (uint8_t)(chargeRunN >= RUN_NEEDED ? 1u : 0u);
+        const bool ok = powerGate.update(vbat, ON_V, OFF_V, DEADB, RUN_NEEDED);
+        charging = powerGate.charging ? 1u : 0u;
         gateOpen   = ok;
 
         if (!ok) {
@@ -256,7 +252,7 @@ void test_sim_gated_then_drains(void) {
 
     const float ramp[9] = { 3.145f, 3.293f, 3.376f, 3.435f, 3.482f,
                             3.506f, 3.545f, 3.567f, 3.621f };
-    for (int i = 0; i < 8; ++i) {
+    for (int i = 0; i < 2; ++i) {
         const uint32_t okB = s.uploaded, failB = s.failed;
         s.cycle(ramp[i]);
         TEST_ASSERT_EQUAL_STRING("skip:battery", s.trace[0]);
@@ -266,8 +262,8 @@ void test_sim_gated_then_drains(void) {
         TEST_ASSERT_EQUAL_UINT32(0, s.consec);                     // gate does not ramp
         TEST_ASSERT_EQUAL_UINT32(BASE_MS, s.nextGapMs(okB, failB));  // stays 60 s
     }
-    // 9th cycle: gate opens and the whole backlog goes out in one cycle.
-    s.cycle(ramp[8]);
+    // Third cycle: two rises permit upload below 3.60 V.
+    s.cycle(ramp[2]);
     TEST_ASSERT_EQUAL_STRING("cycle_start",  s.trace[0]);
     TEST_ASSERT_EQUAL_STRING("linked",       s.trace[1]);
     TEST_ASSERT_EQUAL_STRING("cycle_done",   s.trace[2]);
@@ -277,7 +273,7 @@ void test_sim_gated_then_drains(void) {
     TEST_ASSERT_EQUAL_INT(0, s.fileCount);
     TEST_ASSERT_EQUAL_UINT32(5542309u, (uint32_t)s.cycleBytes);
     TEST_ASSERT_EQUAL_UINT32(687u, s.cycleChunks);
-    TEST_ASSERT_EQUAL_UINT32(8u, s.skips);
+    TEST_ASSERT_EQUAL_UINT32(2u, s.skips);
     TEST_ASSERT_EQUAL_UINT32(wgate::SkipNone, s.lastSkip);
     // Charge detector was latched on by the monotone ramp (>=2 rises in a row).
     TEST_ASSERT_EQUAL_UINT8(1, s.charging);
@@ -285,14 +281,36 @@ void test_sim_gated_then_drains(void) {
     TEST_ASSERT_EQUAL_UINT32(DRAIN_MS, s.nextGapMs(0, 0));
 }
 
+void test_sim_charging_upload_then_unplug_retains_new_file(void) {
+    Sim s;
+    s.homeMs = 800;
+    s.fileCount = 1; s.files[0] = 198;
+    s.cycle(3.48f);
+    s.cycle(3.50f);
+    s.cycle(3.52f);
+    TEST_ASSERT_EQUAL_UINT32(1, s.uploaded);
+    TEST_ASSERT_EQUAL_INT(0, s.fileCount);
+    TEST_ASSERT_TRUE(s.charging);
+    // Recording adds another pending file; falling voltage revokes charging.
+    s.fileCount = 1; s.files[0] = 396;
+    s.cycle(3.51f);
+    TEST_ASSERT_FALSE(s.charging);
+    TEST_ASSERT_EQUAL_UINT8(wgate::SkipBattery, s.lastSkip);
+    TEST_ASSERT_EQUAL_UINT32(1, s.uploaded);
+    TEST_ASSERT_EQUAL_UINT32(1, s.attempts);
+    TEST_ASSERT_EQUAL_INT(1, s.fileCount);
+    TEST_ASSERT_EQUAL_UINT32(396, s.files[0]);
+    TEST_ASSERT_EQUAL_UINT32(0, s.failed);
+}
+
 void test_sim_gate_never_opens_means_zero_uploads(void) {
-    // Reproduce the exact 8-minute gated window: no cycle ever reaches the
+    // A low flat/falling battery must stay gated: no cycle reaches the
     // radio, so uploaded/failed/consec all stay 0 and lastAttempt never moves.
     Sim s;
     s.fileCount = 15;
     memcpy(s.files, gBacklog, sizeof(gBacklog));
-    const float ramp[8] = { 3.145f, 3.293f, 3.376f, 3.435f,
-                            3.482f, 3.506f, 3.545f, 3.567f };
+    const float ramp[8] = { 3.50f, 3.50f, 3.49f, 3.48f,
+                            3.48f, 3.47f, 3.46f, 3.45f };
     for (int i = 0; i < 8; ++i) s.cycle(ramp[i]);
     TEST_ASSERT_EQUAL_UINT32(8, s.skips);
     TEST_ASSERT_EQUAL_UINT32(0, s.uploaded);
@@ -456,14 +474,13 @@ void test_sim_charge_flag_tracks_charger(void) {
     s.cycle(2.80f);   TEST_ASSERT_EQUAL_UINT8(0, s.charging);
 }
 
-void test_sim_unsampled_adc_does_not_block(void) {
-    // First cycle of a boot can run before the 5 s battery refresh; the gate
-    // must not stall the very first upload on a -1.0 sentinel.
+void test_sim_unsampled_adc_blocks(void) {
+    // Match production: an unmeasured ADC must not enable Wi-Fi.
     Sim s;
     s.fileCount = 1; s.files[0] = 100; s.homeMs = 900;
     s.cycle(-1.0f);
-    TEST_ASSERT_EQUAL_STRING("cycle_done", s.trace[2]);
-    TEST_ASSERT_EQUAL_UINT32(1, s.uploaded);
+    TEST_ASSERT_EQUAL_STRING("skip:battery", s.trace[0]);
+    TEST_ASSERT_EQUAL_UINT32(0, s.uploaded);
     TEST_ASSERT_EQUAL_UINT8(0, s.charging);   // trend undefined with one sample
 }
 
@@ -606,9 +623,10 @@ void test_sim_charge_unplug_recharge_lifecycle(void) {
                 TEST_ASSERT_EQUAL_UINT8(0, s.charging); break;
         }
     }
-    // Skips: cycles 1-4, then 9 and 10 -> 6 gated cycles; 5 uploads total.
-    TEST_ASSERT_EQUAL_UINT32(6, s.skips);
-    TEST_ASSERT_EQUAL_UINT32(5, s.uploaded);
+    // Charging allows cycles 3 and 4 before the battery-only latch opens.
+    // Skips: cycles 1, 2, 9 and 10; seven uploads total.
+    TEST_ASSERT_EQUAL_UINT32(4, s.skips);
+    TEST_ASSERT_EQUAL_UINT32(7, s.uploaded);
     TEST_ASSERT_EQUAL_UINT32(0, s.failed);
     TEST_ASSERT_EQUAL_UINT32(0, s.consec);              // gating never ramps the ladder
     // The last observed cycle was a full drain (5 s fast path).
@@ -788,6 +806,7 @@ int main(int, char**) {
     UNITY_BEGIN();
 
     RUN_TEST(test_sim_gated_then_drains);
+    RUN_TEST(test_sim_charging_upload_then_unplug_retains_new_file);
     RUN_TEST(test_sim_gate_never_opens_means_zero_uploads);
     RUN_TEST(test_sim_both_profiles_timeout_uses_full_budget);
     RUN_TEST(test_sim_backoff_ramps_only_on_link_failures);
@@ -799,7 +818,7 @@ int main(int, char**) {
     RUN_TEST(test_sim_every_window_fits_the_watchdog);
     RUN_TEST(test_sim_unchunked_body_exceeds_watchdog);
     RUN_TEST(test_sim_charge_flag_tracks_charger);
-    RUN_TEST(test_sim_unsampled_adc_does_not_block);
+    RUN_TEST(test_sim_unsampled_adc_blocks);
     RUN_TEST(test_sim_partial_drain_keeps_failed_file_queued);
     RUN_TEST(test_sim_all_posts_fail_then_link_recovers);
     RUN_TEST(test_sim_stale_zero_byte_files_need_no_post);

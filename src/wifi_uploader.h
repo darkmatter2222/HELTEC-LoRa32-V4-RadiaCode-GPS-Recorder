@@ -91,7 +91,7 @@ public:
     int       lastSkipVbatMv()  const { return lastSkipMv_; }
     // Number of cycles that ended early on the battery gate.
     uint32_t  skippedByBattery() const { return skippedCount_; }
-    // 1 while the pack is measurably charging (consecutive rising samples).
+    // 1 while charging is inferred from consecutive rising samples (not USB).
     uint8_t   charging()         const { return charging_; }
     // Association attempts made so far, and duration of the most recent one.
     uint32_t  connectAttempts()  const { return connectAttempts_; }
@@ -174,9 +174,8 @@ private:
     volatile uint32_t lastCycleMs_       = 0;
     volatile size_t   lastCycleBytes_    = 0;
     volatile int      lastConnectStatus_ = 0;
-    // Charge-trend tracker: previous sample + run length of rising samples.
-    float             vbatPrev_          = -1.0f;
-    uint32_t          chargeRun_         = 0;
+    // Battery-only latch stays independent of the charging override.
+    wgate::UploadPowerGate powerGate_;
 
     // Set by connectWifi() on success; cleared by disconnectWifi().
     // Only accessed from the wifi_up task (no lock needed).

@@ -599,7 +599,7 @@ static void handleSerialCommand(const String& line) {
         // Line 2: the battery gate, which is the single most common reason for
         // "no uploads" on this hardware. `lastAttempt=0` + gate=close == the
         // cycle never reached the radio.
-        Serial.printf("[WIFI] gate=%s vbat=%.2fV open>=%.2fV close<=%.2fV chg=%u "
+        Serial.printf("[WIFI] gate=%s vbat=%.2fV open>=%.2fV close<=%.2fV chg=%u chgSource=trend "
                       "skip=%s(%d) skipMv=%d batterySkips=%u\n",
                       gWifi.vbatGateOpen() ? "open" : "close",
                       (double)trackerLastVbat(),
