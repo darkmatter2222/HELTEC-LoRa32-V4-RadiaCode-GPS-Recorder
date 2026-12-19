@@ -1,6 +1,6 @@
 # Project instructions
 
-Target: Heltec WiFi LoRa32 V4.3 R2 (16 MiB flash, 2 MiB PSRAM), supplied GPS, 3000 mAh battery (dimensions unconfirmed).
+Target: Heltec WiFi LoRa32 V4.3 R2 (16 MiB flash, 2 MiB PSRAM), supplied GPS, 3000 mAh battery (owner confirmed fit in original V2 battery channel).
 
 - Work on a branch. Keep hardware qualification and fit assumptions visible; never describe a compiled image as hardware-tested.
 - Preserve existing CSV/file-v1 receipt semantics, offline records, non-blocking UI and no-autoformat storage policy.

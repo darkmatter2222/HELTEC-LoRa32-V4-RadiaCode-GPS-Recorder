@@ -122,7 +122,7 @@ Frozen mesh SHA-256 references:
 
 ## 7. Compact enclosure specification
 
-**Design budget: aim to stay within the existing 75 × 41 × 29 mm handheld envelope**, excluding the car dock and any external antenna. This is a target, not a fit claim. Board bracket, GPS carrier, ceramic patch, cable bends, USB plug and battery must be modeled as full solids with assembly clearances.
+**Original design budget (superseded by the physical trial): 75 × 41 × 29 mm. Revision B uses 91 × 45 × 31.5 mm**, excluding the car dock and any external antenna. This is a target, not a fit claim. Board bracket, GPS carrier, ceramic patch, cable bends, USB plug and battery must be modeled as full solids with assembly clearances.
 
 - Retain the factory screen bracket and integrated Wi-Fi/BLE FPC. Keep the antenna region free of battery foil, clamp metal, inserts and packed wiring. Use ordinary nonconductive filament around antennas. Compare reception open and enclosed. The optional external Wi-Fi socket is not an automatic antenna switch [S6].
 - Place the GPS patch toward the windshield/sky with a plastic cover and suitable clearance, away from the mount block and battery. Use a keyed removable tray and cable channel. Choose position using actual receiver geometry and mounted orientation, not a generic rectangle under the battery.
@@ -171,3 +171,7 @@ These inputs block final CAD or hardware configuration where applicable; they do
 - **S10 — recovered mechanical source:** https://chatgpt.com/library?file_id=libfile_fde3_f-55b193768aac819198a24149ca01c9e7_56b8f8f19e288191aec8d5b5cf8633c0&account_id=personal
 
 Mechanical values above are from the recovered package, not inferred from photographs. Fit, runtime and combined network performance remain to be measured on the physical assembly.
+
+## Mechanical revision B
+
+The first V4 tray failed the owner's physical trial. It is withdrawn. See [the replacement rail enclosure](../hardware/v4/README.md) and [its assembly review](../hardware/v4/rev-b/DESIGN-REVIEW.md). The owner confirmed that the same actual battery fits the V2 channel; that channel is preserved. The new device cradle replaces the original upper slide while retaining the installed ball and split jaws.

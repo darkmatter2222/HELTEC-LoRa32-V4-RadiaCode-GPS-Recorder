@@ -24,7 +24,7 @@ A compact, battery-powered recorder for **RadiaCode measurements and GPS tracks*
 </p>
 
 > [!IMPORTANT]
-> **Pre-release firmware and enclosure fit prototype.** Local firmware builds and simulated checks pass. Physical board operation, live tailnet uploads, antenna reception, battery dimensions, and printed fit still require qualification. The renders show real CAD with placeholder electronics—not a completed hardware build.
+> **Pre-release firmware and enclosure fit prototype.** Local firmware builds and simulated checks pass. Physical board operation, live tailnet uploads, antenna reception and printed fit still require qualification. The renders show the rebuilt rail enclosure with documented electronics envelopes; the battery channel matches the owner-tested V2 geometry.
 
 ## What this project does
 
@@ -38,45 +38,31 @@ A compact, battery-powered recorder for **RadiaCode measurements and GPS tracks*
 | **Keep the installed mount** | Original Rev02 windshield ball and clamp jaws are preserved byte-for-byte. |
 | **Try native tailnet uploads** | Opt-in MicroLink transport to one configured tailnet peer; on-device qualification is pending. |
 
-## See the build
+## See the rebuilt enclosure
 
-![Assembled V4 case, exploded packing layout, and case on the original windshield mount](docs/assets/enclosure-gallery.png)
+![Revision B closed case, captured carriage and preserved ball mount](docs/assets/enclosure-gallery.png)
 
-**Body: 75 × 41 × 29 mm. With optional LoRa boss: 78 × 41 × 29 mm.** Dimensions exclude the external antenna and car dock. Gold is the bezel/GPS envelope, green the board envelope, and blue the battery envelope. Colors illustrate parts; they are not a required print scheme.
+**Revision B: 91 × 45 × 31.5 mm.** This is a clean-sheet replacement for the rejected top-loading tray. It restores side loading, keeps the proven **69 × 37 × 11 mm V2 battery channel**, and adds PCB edge rails, a separate GPS cradle, a keyed Wi-Fi antenna sleeve, and integral flexure buttons. The GPS ceramic faces the outer cover and is retained by its PCB ends, away from the main board. Rounded outer edges and side-wall-supported M3 fasteners replace the old sharp box and thin corner posts.
 
-The back is flush, with a continuous 2 mm rear wall. The case adds a captive **USER plunger**, recessed **RESET plunger**, removable electronics deck, battery space, and an optional SMA bulkhead opening with a blanking plug. The stock display bracket and Wi-Fi/BLE FPC antenna remain assembled.
+The installed windshield ball and split jaws remain byte-identical. The larger device uses a new cradle. The back stays flush; the optional LoRa port is a reinforced, closed pilot in the GPS nose.
 
 | Explore the CAD | Contents |
 |---|---|
-| [V4 case and assembly guide](hardware/v4/README.md) | Placement, clearances, fasteners, print cautions, and rebuild instructions |
-| [Printable prototype parts](hardware/v4/STL) | Tray, bezel, USER/RESET plungers, deck, and LoRa blank |
-| [3D assembly model](hardware/v4/assembly_PROTOTYPE.glb) | GLB layout model; electronics are sizing blocks, not printable parts |
-| [Parametric dimensions](hardware/v4/layout.json) · [CAD generator](hardware/v4/build.py) | Adjust measured envelopes and regenerate the geometry |
-| [Original Rev02 mount](hardware/legacy-mount-rev02) | Preserved ball, jaws, slide, keeper, source, and original print plates |
+| [Assembly and printing guide](hardware/v4/README.md) | Loading order, PLA orientations, inserts, screws and fit coupons |
+| [Engineering review](hardware/v4/rev-b/DESIGN-REVIEW.md) | Photo findings, Heltec CAD/drawing sources, retention and qualification limits |
+| [Interactive assembly review](hardware/v4/rev-b/Assembly-Review.html) | Download/open locally; orbit, explode and animate each loading stage |
+| [Print-oriented parts](hardware/v4/rev-b/PRINT) | Shell, cap with flexures, guided carriage, keeper, antenna sleeve, new cradle and fit coupons |
+| [3D assembly](hardware/v4/rev-b/assembly_REVIEW.glb) | CAD with documented electronics envelopes; not a plate of printable parts |
+| [Geometry checks](hardware/v4/rev-b/review/checks.json) | Component clearances, mated-plug reservations, insertion stages, fastener/tool access and mount hashes |
 
 <details>
-<summary><strong>Flush back, packing plan, fit assumptions, and fasteners</strong></summary>
+<summary><strong>See the internal retention and buttons</strong></summary>
 
-![Continuous flush rear face of the case](docs/assets/case-rear.png)
+![Guided electronics carriage and integral-button cap](hardware/v4/rev-b/review/carriage.png)
 
-![Dimensioned internal packing study](docs/assets/packing-plan.png)
+![Integral flexure buttons](hardware/v4/rev-b/review/buttons.png)
 
-| Item | Current model | Required before final print |
-|---|---|---|
-| Battery | Reported 3000 mAh, 3.7 V, 11.1 Wh; **65 × 36 × 10 mm placeholder** | Measure pack, lead exit, connector, polarity, and charging limits |
-| Supplied GPS assembly | **18 × 18 × 8 mm placeholder** | Measure complete carrier, antenna, plug, and cable bend |
-| Wi-Fi/BLE FPC | Stock bracket and antenna retained | Verify clearance from battery foil, inserts, and wiring; test reception with lid on |
-| Buttons | Captive USER and recessed RESET; nominal 0.4 mm switch gap | Measure positions/heights and confirm reliable release |
-| LoRa bulkhead | 6.4 mm round bore; optional 3 mm case projection | Confirm pigtail body, nut/thread dimensions, cable exit, and keeper clearance |
-| Existing ball mount | 25 mm ball; original jaws retained | Verify installed Rev02 parts and full insertion/keeper motion |
-
-| Joint | Hardware |
-|---|---|
-| New case bezel | Four M2 × 5 screws and M2 × 2 mm long × 3.2 mm OD inserts |
-| Existing ball clamp | Original M4 × 16 screws, 0.8 mm washers, and M4 L6 D6 inserts |
-| Existing keeper | Original M3 hardware |
-
-The case generator checks closed meshes, provisional component clearance, static cradle clearance, and frozen mount hashes. It does not establish real-world fit, cable routing, RF reception, or parked-car thermal performance. See the [complete mechanical guide](hardware/v4/README.md).
+The original downloadable tray/deck/bezel/plunger set has been withdrawn. Print the small rail and insert coupons before another full enclosure. The battery channel is grounded in the owner's successful V2 fit; actual printed V4 fit, stock cable movement, Wi-Fi radiator dimensions, flexure life and RF performance still need physical validation. These are digital assembly checks, not a claim that the new case was physically assembled here.
 
 </details>
 
@@ -249,7 +235,7 @@ If `TRACKER_FIXTURE` is unset, fixture replay can be skipped; do not report that
 |---|---|
 | [`src/`](src) | Firmware, board configuration, OLED, GPS, BLE, storage, upload and tailnet adapter |
 | [`boards/`](boards) | Explicit V4 R2 board definition |
-| [`hardware/v4/`](hardware/v4) | New case source, prototype meshes, and fit assumptions |
+| [`hardware/v4/`](hardware/v4) | Revision B rail enclosure, fit coupons, source and assembly review |
 | [`hardware/legacy-mount-rev02/`](hardware/legacy-mount-rev02) | Preserved car-mount reference |
 | [`api/`](api) · [`web/`](web) | Ingest service and session viewer |
 | [`test/`](test) · [`scripts/`](scripts) | Logic tests, replay checks, diagnostics and documentation tools |

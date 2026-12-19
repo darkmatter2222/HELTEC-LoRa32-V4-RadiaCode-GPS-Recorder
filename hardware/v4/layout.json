@@ -1,32 +1,41 @@
 {
-  "status": "FIT PROTOTYPE - dimensions of battery, GPS carrier and button positions must be measured",
-  "battery_mm": [
-    65,
-    36,
-    10
+  "revision": "B",
+  "status": "CAD assembly reviewed; physical print qualification pending",
+  "body_mm": [
+    91,
+    45,
+    31.5
   ],
-  "battery_dimensions_confirmed": false,
-  "battery_rating": "User reports 3000 mAh, 3.7 V, 11.1 Wh; label unclear",
-  "gps_carrier_mm": [
-    18,
-    18,
-    8
+  "battery_channel_mm": [
+    69,
+    37,
+    11
   ],
-  "gps_dimensions_confirmed": false,
-  "board_mm": [
-    51.7,
-    25.4,
-    10.7
+  "battery_fit_evidence": "Owner confirms actual battery slides perfectly into V2; original shell/lid cavity preserved",
+  "board_source": "Heltec HTIT-WB32LAF_V4.3.1(1).step + assembly drawing page15",
+  "gps_pcb_mm": [
+    18.3,
+    15.9,
+    1.6
   ],
-  "case_mm": [
-    75,
-    41,
-    29
+  "gps_total_thickness_mm": 7.2,
+  "button_centers_xy_mm": [
+    [
+      -29.8409,
+      -7.9057
+    ],
+    [
+      -29.8409,
+      7.9058
+    ]
   ],
-  "button_x": -31.5,
-  "button_y": 9.8,
-  "button_contact_z": 10.5,
-  "button_positions_confirmed": false,
-  "lora_mount": true,
-  "lora_bore_diameter_mm": 6.4
+  "button_rest_gap_mm": 0.3,
+  "button_stop_travel_mm": 0.6,
+  "wifi_channel_mm": [
+    62.8,
+    5.0,
+    4.1
+  ],
+  "wifi_actual_dimensions_confirmed": false,
+  "generator": "rev-b/build.py"
 }

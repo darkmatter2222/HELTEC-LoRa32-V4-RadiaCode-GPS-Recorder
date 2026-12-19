@@ -23,7 +23,7 @@ CAD checks cover nominal geometry only. No physical, road, thermal, adhesive or 
 
 Use a working copy. Install Source/requirements.txt and run python Source/build.py, python Source/plates.py and python Source/viewer.py in order. The build overwrites STL output. PILOT can be set to 5.3, 5.5 or 5.7 for a custom build. Source/render.py is for Blender. Documentation and alternate exports are separate snapshots.
 
-Reference meshes in Source/ are V2 geometry, with the rear shell made flush. Do not use them for the V4; use hardware/v4/STL. Source repository https://github.com/darkmatter2222/HELTEC-Wireless-Tracker-2.0-Rediacode-GPS-Recorder/tree/main/hardware/stl
+Reference meshes in Source/ are V2 geometry, with the rear shell made flush. Do not use them for the V4; use hardware/v4/rev-b/PRINT. Source repository https://github.com/darkmatter2222/HELTEC-Wireless-Tracker-2.0-Rediacode-GPS-Recorder/tree/main/hardware/stl
 Case blob 1d3fbbfdebb3b358d43b3b9608cee2d665566f8a
 Lid blob 6926751098d84f06047df707c699423ddd8eed45
 Font license in Source/OFL.txt.

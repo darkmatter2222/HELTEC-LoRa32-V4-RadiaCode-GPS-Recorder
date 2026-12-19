@@ -1,14 +1,12 @@
-"""Render the actual CAD through Blender; rebuild the README gallery.
-Dependencies: hardware/v4/requirements.txt plus Blender on PATH.
-"""
+"""Render revision B CAD and rebuild the README gallery (requires Blender)."""
 from pathlib import Path
-import subprocess, shutil, runpy
-import trimesh
+import subprocess,shutil,runpy
+from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
-work=ROOT/'docs/assets/.render-work';work.mkdir(parents=True,exist_ok=True)
-scene=trimesh.load(ROOT/'hardware/v4/assembly_PROTOTYPE.glb')
-for name,mesh in scene.geometry.items(): mesh.export(work/f'render-{name}.stl')
-subprocess.run(['blender','-b','-t','4','--python',str(ROOT/'scripts/docs/render_blender.py')],check=True)
-shutil.copyfile(work/'v4-closed.png',ROOT/'docs/assets/case-render.png')
-shutil.copyfile(work/'v4-rear.png',ROOT/'docs/assets/case-rear.png')
+rev=ROOT/'hardware/v4/rev-b'
+subprocess.run(['blender','-b','-t','4','--python',str(rev/'render.py')],check=True)
+for p in (rev/'review').glob('*.png'):
+    im=Image.open(p).convert('RGB');im.quantize(colors=256).save(p,optimize=True)
+for name,dest in [('closed','case-render'),('rear','case-rear')]:
+    shutil.copyfile(rev/'review'/f'{name}.png',ROOT/'docs/assets'/f'{dest}.png')
 runpy.run_path(str(ROOT/'scripts/docs/compose_gallery.py'),run_name='__main__')
