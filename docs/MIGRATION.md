@@ -1,4 +1,4 @@
-> Implementation update: the destination repository now exists. Ryan confirmed the kit includes GPS and requests reuse of the approximately 3000 mAh / 3.7 V / 11.1 Wh battery. Battery dimensions, GPS carrier dimensions and button positions remain unconfirmed. Source port and fit prototypes are on `port/v4-r2`; see README and QUALIFICATION.md for current status. The review below records the initial research and is not a hardware qualification result.
+> Implementation update: the destination repository now exists. Ryan confirmed the kit includes GPS and requests reuse of the approximately 3000 mAh / 3.7 V / 11.1 Wh battery. Battery dimensions, GPS carrier dimensions and button positions remain unconfirmed. Source port and fit prototypes have been merged into `main`; see README and QUALIFICATION.md for current status. The review below records the initial research and is not a hardware qualification result.
 
 # Heltec V4 RadiaCode recorder — migration plan
 
@@ -155,7 +155,7 @@ Case acceptance includes repeatable USER/RESET return, no accidental held-at-boo
 4. Electronic confirmation of R2/R8, flash and PSRAM when the board is connected.
 5. Actual LoRa pigtail/antenna connector dimensions before final hole and reinforcement sizing.
 
-These inputs block final CAD or hardware configuration where applicable; they do not block source preparation and the firmware architecture work. The destination repository now exists; implementation is on `port/v4-r2`.
+These inputs block final CAD or hardware configuration where applicable; they do not block source preparation and the firmware architecture work. The destination repository now exists; implementation is on `main`.
 
 ## Sources
 

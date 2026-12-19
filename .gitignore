@@ -75,3 +75,5 @@ Thumbs.db
 managed_components/
 sdkconfig.*
 !sdkconfig.defaults
+
+/docs/assets/.render-work/
