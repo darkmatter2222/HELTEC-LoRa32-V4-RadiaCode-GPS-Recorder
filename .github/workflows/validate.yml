@@ -1,0 +1,31 @@
+name: V4 validation
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build:
+    env:
+      TRACKER_FIXTURE: ${{ github.workspace }}/upload-fixture.bin
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        tailnet: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scripts/requirements-qualify.txt
+      - run: |
+          cp src/secrets.h.example src/secrets.h
+          sed -i 's/#define TRACKER_TAILNET_ENABLED 0/#define TRACKER_TAILNET_ENABLED ${{ matrix.tailnet }}/' src/secrets.h
+      - run: pio test -e native
+      - run: python scripts/check_ingest.py
+      - run: pio run -e heltec_v4_r2
+  geometry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r hardware/v4/requirements.txt
+      - run: python hardware/v4/build.py

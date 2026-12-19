@@ -1,0 +1,1149 @@
+#include "event_log.h"
+#include "radiacode.h"
+#include "config.h"
+#include "delivery.h"
+#include <mutex>
+#include <atomic>
+
+#include <NimBLEDevice.h>
+#include <Preferences.h>
+#include <esp_log.h>
+#include <algorithm>
+#include <time.h>
+
+// ----- protocol constants (mirror Android RadiacodeProtocol.kt) ---------------
+namespace {
+const NimBLEUUID SVC_UUID   ("e63215e5-7003-49d8-96b0-b024798fb901");
+const NimBLEUUID WRITE_UUID ("e63215e6-7003-49d8-96b0-b024798fb901");
+const NimBLEUUID NOTIFY_UUID("e63215e7-7003-49d8-96b0-b024798fb901");
+
+// Nordic UART Service short UUID. RadiaCode devices are built on Nordic
+// chips and advertise this service in their adv packet -- their custom
+// service UUID is only visible after GATT discovery (post-connect). So we
+// also flag any device advertising 0xfeaf as a "likely RadiaCode" candidate.
+const NimBLEUUID NORDIC_UART_SVC((uint16_t)0xfeaf);
+
+constexpr uint16_t CMD_SET_EXCHANGE   = 0x0007;
+constexpr uint16_t CMD_SET_TIME       = 0x0A04;
+constexpr uint16_t CMD_RD_VIRT_SFR    = 0x0824;
+constexpr uint16_t CMD_WR_VIRT_SFR    = 0x0825;
+constexpr uint16_t CMD_RD_VIRT_STRING = 0x0826;
+
+constexpr uint32_t VS_DATA_BUF        = 0x00000100;
+constexpr uint32_t VSFR_DEVICE_TIME   = 0x00000504;
+
+constexpr uint16_t BLE_CHUNK = 18;
+constexpr uint32_t REQ_TIMEOUT_DEFAULT_MS  = 12000;
+constexpr uint32_t REQ_TIMEOUT_EXCHANGE_MS = 25000;
+
+constexpr const char* PREFS_NS  = "rctracker";
+constexpr const char* PREFS_KEY_LAST_PEER = "last_peer";
+constexpr const char* PREFS_KEY_PINNED    = "pinned_peer";  // user-pinned target; auto-mode connects ONLY to this
+} // namespace
+
+// ----------------- internal state ---------------------------------------------
+struct Internal {
+    RadiaCode::ReadingCb onReading;
+    RadiaCode::StateCb   onState;
+
+    NimBLEAdvertisedDevice* foundDev = nullptr;
+    portMUX_TYPE            foundDevMux = portMUX_INITIALIZER_UNLOCKED;
+    NimBLEClient*           client = nullptr;
+    NimBLERemoteCharacteristic* writeChar = nullptr;
+    NimBLERemoteCharacteristic* notifyChar = nullptr;
+
+    RadiaCode::State  state = RadiaCode::State::Idle;
+    String            peerAddr;
+    String            peerName;
+    int               rssi = 0;
+
+    uint8_t           seqCounter = 0;
+    uint16_t          activeCmd = 0;
+    uint8_t           activeSeq = 0;
+    uint32_t          activeDeadlineMs = 0;
+    bool              awaitingResponse = false;
+
+    int32_t           expectedLen = -1;
+    std::vector<uint8_t> respBuffer;
+
+    uint32_t          lastPollMs = 0;
+    uint32_t          lastReadingMs = 0;
+
+    enum InitStep { INIT_NONE = 0, INIT_EXCHANGE, INIT_SET_TIME, INIT_DEV_TIME0, INIT_DONE };
+    InitStep          initStep = INIT_NONE;
+
+    // Manual picker scan
+    std::atomic<bool> manualScanActive{false};
+    uint32_t          manualScanDeadline = 0;
+    std::vector<RadiaCode::ScanResult> scanResults;
+    std::mutex scanLock;
+    std::atomic<bool> linkDown{false};
+    uint32_t stateSince = 0;
+    // User-pinned address. When set, auto-mode (idle-loop scan-then-connect)
+    // ONLY accepts adv from this address. Prevents wasting time on imposter
+    // peers that happen to advertise the RadiaCode service UUID but aren't
+    // real RadiaCodes (service discovery fails after connect).
+    std::string       pinnedAddr;
+
+    // Auto-grab name pattern (case-insensitive substring of advertised local
+    // name). When set, ScanCb watches for ANY connectable peer whose name
+    // contains this pattern and immediately captures+connects to it. Used to
+    // race the brief connectable-ADV window of bonded RadiaCode-110 units.
+    std::string       grabPattern;
+
+    // Auto-retry halt. Set when a connection attempt reaches GATT but
+    // fails (SMP timeout / char discovery timeout / init drop). The 110
+    // firmware appears to soft-brick after a few failed attempts in
+    // quick succession (operations slow from <1s to 30s, then refuse).
+    // Once halted we stop the auto-mode scan/reconnect loop and wait
+    // for an explicit user command (t / c / disconnectAndForget) which
+    // clears it. Doesn't affect the BLE peer itself -- just our retry
+    // policy.
+    bool              autoRetryHalted = false;
+
+    // Tracks the millis() of the most recent BLE_CONNECT event. Used by
+    // onDisconnect to detect short-lived links (likely a soft-bricked
+    // peer): if the link lasted less than ~90s we set autoRetryHalted to
+    // stop the firmware from immediately re-scanning + reconnecting,
+    // which appears to compound the 110's already-flaky state.
+    uint32_t          lastConnectMs = 0;
+
+    // Non-blocking auto-scan state. Previously doScan() blocked the Arduino
+    // main loop for RADIACODE_SCAN_MS (8 s) on every reconnect cycle, starving
+    // the button state machine and causing the 5-second double-long-press
+    // confirmation window to expire unnoticed. The scan now runs asynchronously
+    // in the BLE stack task; loop() polls for a captured device each call.
+    bool              autoScanActive = false;
+    uint32_t          autoScanDeadline = 0;
+
+    Preferences       prefs;
+};
+static Internal g;
+struct Notification { uint16_t size; uint8_t bytes[247]; };
+static QueueHandle_t notifications = nullptr;
+static std::atomic<bool> packetLost{false};
+
+// ----------------- helpers ----------------------------------------------------
+static void setState(RadiaCode::State s) {
+    if (g.state == s) return;
+    if (s == RadiaCode::State::Ready || g.state == RadiaCode::State::Ready)
+        TRACK_EVENT("BLE", "from=%d to=%d durationMs=%u", (int)g.state, (int)s, (unsigned)(millis()-g.stateSince));
+    g.stateSince = millis();
+    g.state = s;
+    if (g.onState) g.onState(s, g.peerAddr);
+}
+
+static uint8_t nextSeq() {
+    const uint8_t v = (uint8_t)(0x80 | (g.seqCounter & 0x1F));
+    g.seqCounter = (g.seqCounter + 1) & 0x1F;
+    return v;
+}
+
+static void putU16LE(std::vector<uint8_t>& v, uint16_t x) {
+    v.push_back((uint8_t)(x & 0xFF));
+    v.push_back((uint8_t)((x >> 8) & 0xFF));
+}
+static void putU32LE(std::vector<uint8_t>& v, uint32_t x) {
+    v.push_back((uint8_t)(x & 0xFF));
+    v.push_back((uint8_t)((x >> 8) & 0xFF));
+    v.push_back((uint8_t)((x >> 16) & 0xFF));
+    v.push_back((uint8_t)((x >> 24) & 0xFF));
+}
+static uint16_t readU16LE(const uint8_t* p) {
+    return (uint16_t)p[0] | ((uint16_t)p[1] << 8);
+}
+static uint32_t readU32LE(const uint8_t* p) {
+    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) |
+           ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+}
+static int32_t readI32LE(const uint8_t* p) { return (int32_t)readU32LE(p); }
+static float readF32LE(const uint8_t* p) {
+    uint32_t u = readU32LE(p);
+    float f;
+    memcpy(&f, &u, 4);
+    return f;
+}
+
+// Build full request frame: <I len><H cmd><B 0><B seq> + args
+static std::vector<uint8_t> buildRequest(uint16_t cmd, uint8_t seq,
+                                         const uint8_t* args, size_t argLen) {
+    std::vector<uint8_t> inner;
+    inner.reserve(4 + argLen);
+    putU16LE(inner, cmd);
+    inner.push_back(0);
+    inner.push_back(seq);
+    inner.insert(inner.end(), args, args + argLen);
+
+    std::vector<uint8_t> out;
+    out.reserve(4 + inner.size());
+    putU32LE(out, inner.size());
+    out.insert(out.end(), inner.begin(), inner.end());
+    return out;
+}
+
+static bool writeChunked(const std::vector<uint8_t>& bytes) {
+    if (!g.writeChar) return false;
+    size_t off = 0;
+    while (off < bytes.size()) {
+        const size_t n = std::min<size_t>(BLE_CHUNK, bytes.size() - off);
+        // Write WITHOUT response. The radiacode write characteristic is
+        // declared write-without-response capable, and that's the path
+        // both the python radiacode lib and the firmware-validated 102
+        // configuration use. Forcing write-with-response on a 110 has
+        // been observed to make it silently drop notifications.
+        if (!g.writeChar->writeValue(bytes.data() + off, n, false)) {
+            log_w("BLE write chunk failed at off=%u", (unsigned)off);
+            return false;
+        }
+        off += n;
+        delay(5);
+    }
+    return true;
+}
+
+// ----------------- forward decls ----------------------------------------------
+static void handleNotify(NimBLERemoteCharacteristic*, uint8_t* data, size_t len, bool);
+static bool sendCommand(uint16_t cmd, const uint8_t* args, size_t argLen);
+static void onResponseComplete(const uint8_t* payload, size_t len);
+static void decodeDataBuf(const uint8_t* p, size_t len);
+static void advanceInit();
+
+// ----------------- BLE callbacks ----------------------------------------------
+static bool nameLooksLikeRadiaCode(const std::string& nIn) {
+    if (nIn.empty()) return false;
+    std::string n = nIn;
+    for (auto& c : n) c = (char)tolower((unsigned char)c);
+    // RadiaCode-101 / -102 / -103 / -103G / -110 / RC-XXX, case insensitive
+    return n.rfind("radiacode", 0) == 0 ||
+           n.rfind("radiacod",  0) == 0 ||
+           n.rfind("rc-",       0) == 0;
+}
+
+// Walk the raw advertising payload (TLV: len, type, data...) looking for the
+// Complete Local Name (0x09) or Shortened Local Name (0x08). NimBLE's
+// AdvertisedDevice::getName() only reflects the most recent packet, so for
+// devices whose name is only in the SCAN_RSP we may need to keep the
+// previously-extracted name -- but parsing the live payload here lets us pick
+// up the name from whichever packet (adv or scan response) just arrived.
+static std::string extractNameFromPayload(const NimBLEAdvertisedDevice* dev) {
+#if defined(TRACKER_HW_V4_R2)
+    const auto& payload = dev->getPayload();
+    const uint8_t* p = payload.data();
+    const size_t total = payload.size();
+#else
+    const uint8_t* p = dev->getPayload();
+    const size_t total = dev->getPayloadLength();
+#endif
+    if (!p || total == 0) return "";
+    size_t i = 0;
+    while (i < total) {
+        const uint8_t fieldLen = p[i];
+        if (fieldLen == 0 || i + fieldLen >= total) break;
+        const uint8_t fieldType = p[i + 1];
+        if (fieldType == 0x09 || fieldType == 0x08) {     // complete or short local name
+            return std::string((const char*)&p[i + 2], fieldLen - 1);
+        }
+        i += 1 + fieldLen;
+    }
+    return "";
+}
+
+#if defined(TRACKER_HW_V4_R2)
+using TrackerScanCallbacks = NimBLEScanCallbacks;
+#else
+using TrackerScanCallbacks = NimBLEAdvertisedDeviceCallbacks;
+#endif
+class ScanCb : public TrackerScanCallbacks {
+public:
+#if defined(TRACKER_HW_V4_R2)
+    void onResult(const NimBLEAdvertisedDevice* dev) override {
+#else
+    void onResult(NimBLEAdvertisedDevice* dev) override {
+#endif
+        // Name resolution: prefer NimBLE's getName(), fall back to manual
+        // payload parsing (covers cases where getName() returns empty even
+        // though the local-name TLV is present in the current packet).
+        std::string name = dev->getName();
+        if (name.empty()) name = extractNameFromPayload(dev);
+        const bool nameMatch = nameLooksLikeRadiaCode(name);
+        const bool svcMatch  = dev->isAdvertisingService(SVC_UUID) ||
+                               dev->isAdvertisingService(NORDIC_UART_SVC);
+        const std::string addr = dev->getAddress().toString();
+        const int rssi = dev->getRSSI();
+
+        // Picker mode: only collect devices that credibly look like RadiaCode
+        // units. Matching on the real RadiaCode GATT service UUID (SVC_UUID)
+        // or the name prefix is reliable. NORDIC_UART_SVC (0xfeaf) is far too
+        // broad -- many unrelated Nordic-based peripherals (smart-home sensors,
+        // fitness trackers, etc.) advertise that UUID and produce false
+        // positives labelled "RadiaCode?" that confuse users.
+        if (g.manualScanActive) {
+            const bool rcCandidate = nameMatch || dev->isAdvertisingService(SVC_UUID);
+            if (!rcCandidate) return;
+            std::lock_guard<std::mutex> lock(g.scanLock);
+
+            #if defined(TRACKER_HW_V4_R2)
+            const uint8_t aType = dev->getAddress().getType();
+#else
+            const uint8_t aType = dev->getAddressType();
+#endif
+            bool found = false;
+            for (auto& r : g.scanResults) {
+                if (r.address == addr) {
+                    r.rssi = rssi;
+                    r.addrType = aType;
+                    if (!name.empty()) r.name = name;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                RadiaCode::ScanResult r;
+                r.address    = addr;
+                r.name       = name;
+                r.rssi       = rssi;
+                r.addrType   = aType;
+                r.likelyMatch = nameMatch || svcMatch;
+                if (g.scanResults.size() < 24) g.scanResults.push_back(r);
+            } else {
+                // Bubble up the likely-match flag if it ever becomes true.
+                for (auto& r : g.scanResults) {
+                    if (r.address == addr && (nameMatch || svcMatch)) {
+                        r.likelyMatch = true;
+                        break;
+                    }
+                }
+            }
+            return;
+        }
+
+        // Auto-grab pattern check: a separate fast path that catches ANY
+        // connectable peer whose name contains the user-supplied pattern.
+        // Bypasses the RadiaCode name/service filter entirely so it can
+        // grab a 110 the moment its brief connectable window opens.
+        if (!g.grabPattern.empty() && !name.empty() && dev->isConnectable()) {
+            std::string ln = name;
+            for (auto& c : ln) c = (char)tolower((unsigned char)c);
+            std::string lp = g.grabPattern;
+            for (auto& c : lp) c = (char)tolower((unsigned char)c);
+            if (ln.find(lp) != std::string::npos) {
+                log_i("GRAB hit: name='%s' addr=%s rssi=%d -- pinning + connecting",
+                      name.c_str(), addr.c_str(), rssi);
+                g.pinnedAddr = addr;
+                g.prefs.putString(PREFS_KEY_PINNED, String(addr.c_str()));
+                g.grabPattern.clear();
+                g.prefs.remove("grab_pat");
+                portENTER_CRITICAL(&g.foundDevMux);
+                if (g.foundDev) delete g.foundDev;
+                g.foundDev = new NimBLEAdvertisedDevice(*dev);
+                portEXIT_CRITICAL(&g.foundDevMux);
+                return;
+            }
+        }
+
+        // Auto-mode: only consider true RadiaCode matches.
+        if (!(nameMatch || svcMatch || addr == g.pinnedAddr)) return;
+        const uint8_t at = dev->getAdvType();
+        const bool isConn = dev->isConnectable();
+        log_i("Match: %s rssi=%d svcMatch=%d advType=%u legacy=%d conn=%d name=%s",
+              addr.c_str(), rssi, svcMatch, (unsigned)at,
+              dev->isLegacyAdvertisement(), isConn, name.c_str());
+        if (!isConn) return;  // skip non-connectable peers in auto mode
+        // If user has pinned a specific target, ONLY auto-connect to that
+        // address. Prevents wasted connect attempts on imposter peers that
+        // happen to advertise the RadiaCode service UUID but fail svc disc.
+        if (!g.pinnedAddr.empty() && addr != g.pinnedAddr) return;
+        portENTER_CRITICAL(&g.foundDevMux);
+        if (!g.foundDev || dev->getRSSI() > g.foundDev->getRSSI()) {
+            if (g.foundDev) delete g.foundDev;
+            g.foundDev = new NimBLEAdvertisedDevice(*dev);
+        }
+        portEXIT_CRITICAL(&g.foundDevMux);
+    }
+};
+static ScanCb gScanCb;
+
+class ClientCb : public NimBLEClientCallbacks {
+public:
+    void onConnect(NimBLEClient*) override {
+        log_i("BLE connected");
+        g.lastConnectMs = millis();
+    }
+#if defined(TRACKER_HW_V4_R2)
+    void onDisconnect(NimBLEClient*, int reason) override {
+        log_w("BLE disconnect reason=%d", reason);
+#else
+    void onDisconnect(NimBLEClient*) override {
+#endif
+        const uint32_t now = millis();
+        const uint32_t linkAgeMs = (g.lastConnectMs == 0)
+            ? 0xFFFFFFFFu
+            : (now - g.lastConnectMs);
+        log_w("BLE disconnected (link age=%ums)", (unsigned)linkAgeMs);
+        // Protocol state belongs to the BLE worker, never free its buffer here.
+        g.linkDown = true;
+    }
+};
+static ClientCb gClientCb;
+
+// ----------------- send / response handling -----------------------------------
+static bool sendCommand(uint16_t cmd, const uint8_t* args, size_t argLen) {
+    if (!g.writeChar || g.awaitingResponse) return false;
+
+    g.activeCmd = cmd;
+    g.activeSeq = nextSeq();
+    g.activeDeadlineMs = millis() +
+        (cmd == CMD_SET_EXCHANGE ? REQ_TIMEOUT_EXCHANGE_MS : REQ_TIMEOUT_DEFAULT_MS);
+    g.awaitingResponse = true;
+    g.expectedLen = -1;
+    g.respBuffer.clear();
+
+    auto frame = buildRequest(cmd, g.activeSeq, args, argLen);
+    if (!writeChunked(frame)) {
+        g.awaitingResponse = false;
+        return false;
+    }
+    return true;
+}
+
+static void handleNotify(NimBLERemoteCharacteristic*, uint8_t* data, size_t len, bool) {
+    Notification part;
+    if (!notifications || len > sizeof(part.bytes)) { packetLost = true; return; }
+    part.size = len;
+    memcpy(part.bytes, data, len);
+    if (xQueueSend(notifications, &part, 0) != pdTRUE) packetLost = true;
+}
+
+static void consumeNotification(const uint8_t* data, size_t len) {
+    if (!g.awaitingResponse) {
+        // Stray notification — ignore.
+        return;
+    }
+    // First chunk: <I total_len> + payload bytes
+    if (g.expectedLen < 0) {
+        if (len < 4) return;
+        g.expectedLen = (int32_t)readU32LE(data);
+        if (g.expectedLen < 4 || g.expectedLen > 32768) { packetLost = true; return; }
+        g.respBuffer.insert(g.respBuffer.end(), data + 4, data + len);
+    } else {
+        g.respBuffer.insert(g.respBuffer.end(), data, data + len);
+    }
+
+    if ((int32_t)g.respBuffer.size() >= g.expectedLen && g.expectedLen >= 4) {
+        // Strip echoed 4-byte header (cmd, 0, seq) -> actual payload
+        const size_t headerSize = 4;
+        const uint8_t* full = g.respBuffer.data();
+        const size_t   total = (size_t)g.expectedLen;
+        if (total != g.respBuffer.size() || readU16LE(full) != g.activeCmd ||
+            full[3] != g.activeSeq) { packetLost = true; return; }
+        const uint8_t* payload = full + headerSize;
+        const size_t   payloadLen = (total > headerSize) ? (total - headerSize) : 0;
+        g.awaitingResponse = false;
+        onResponseComplete(payload, payloadLen);
+    }
+}
+
+static void onResponseComplete(const uint8_t* payload, size_t len) {
+    switch (g.activeCmd) {
+        case CMD_RD_VIRT_STRING: {
+            // <I retcode><I flen><flen bytes>
+            if (len < 8) { log_w("RD_VIRT_STRING short"); break; }
+            const uint32_t ret  = readU32LE(payload);
+            const uint32_t flen = readU32LE(payload + 4);
+            if (ret != 1 || flen > len - 8) { log_w("RD_VIRT_STRING fail ret=%u", ret); break; }
+            const uint8_t* data = payload + 8;
+            size_t dlen = flen;
+            // Trim trailing 0x00 like Android does.
+            if (dlen > 0 && data[dlen - 1] == 0) --dlen;
+            decodeDataBuf(data, dlen);
+            break;
+        }
+        case CMD_SET_EXCHANGE:
+        case CMD_SET_TIME:
+        case CMD_WR_VIRT_SFR:
+        default:
+            // Init steps just need an ack; advance the machine.
+            break;
+    }
+
+    if (g.initStep != Internal::INIT_DONE && g.state == RadiaCode::State::Initializing) {
+        advanceInit();
+    }
+}
+
+// ----------------- DATA_BUF decoder (matches Android RadiacodeDataBuf) --------
+static void decodeDataBuf(const uint8_t* p, size_t len) {
+    RadiaCode::Reading out;
+
+    size_t i = 0;
+    while (i + 7 <= len) {
+        // header: <BBB i> seq, eid, gid, ts_offset
+        // const uint8_t seq = p[i+0]; (unused)
+        const uint8_t eid = p[i + 1];
+        const uint8_t gid = p[i + 2];
+        // const int32_t tsOff = readI32LE(p + i + 3); (unused)
+        i += 7;
+
+        if (eid == 0 && gid == 0) {                    // RealTimeData (15 bytes)
+            if (i + 15 > len) break;
+            const float    countRate  = readF32LE(p + i + 0);
+            const float    doseRate   = readF32LE(p + i + 4);
+            const uint16_t cpsErrRaw  = readU16LE(p + i + 8);
+            const uint16_t drErrRaw   = readU16LE(p + i + 10);
+            // const uint16_t flags    = readU16LE(p + i + 12);
+            // const uint8_t  rtFlags  = p[i + 14];
+            i += 15;
+
+            out.valid       = true;
+            out.cps         = countRate;
+            out.uSvPerHour  = doseRate * 10000.0f;     // matches Android conversion
+            out.cpsErrPct   = cpsErrRaw / 10.0f;
+            out.doseErrPct  = drErrRaw / 10.0f;
+            out.timestampMs = millis();
+        } else if (eid == 0 && gid == 1) {             // RawData
+            if (i + 8 > len) break; i += 8;
+        } else if (eid == 0 && gid == 2) {             // DoseRateDB
+            if (i + 16 > len) break; i += 16;
+        } else if (eid == 0 && gid == 3) {             // RareData (battery + temp)
+            if (i + 14 > len) break;
+            // duration U32 + dose F32 + tempRaw U16 + chargeRaw U16 + flags U16
+            const uint16_t tempRaw   = readU16LE(p + i + 8);
+            const uint16_t chargeRaw = readU16LE(p + i + 10);
+            i += 14;
+            out.tempC       = (tempRaw - 2000) / 100.0f;
+            int charge = chargeRaw / 100;
+            if (charge < 0) charge = 0;
+            if (charge > 100) charge = 100;
+            out.battery     = (uint8_t)charge;
+            out.hasMetadata = true;
+        } else if (eid == 0 && (gid == 4 || gid == 5)) {
+            if (i + 16 > len) break; i += 16;
+        } else if (eid == 0 && gid == 6) {
+            if (i + 6 > len) break; i += 6;
+        } else if (eid == 0 && gid == 7) {
+            if (i + 4 > len) break; i += 4;
+        } else if (eid == 0 && (gid == 8 || gid == 9)) {
+            if (i + 6 > len) break; i += 6;
+        } else if (eid == 1 && gid >= 1 && gid <= 3) {
+            if (i + 6 > len) break;
+            const uint16_t samples = readU16LE(p + i);
+            i += 6;
+            const size_t bps = (gid == 1) ? 8 : (gid == 2 ? 16 : 14);
+            const size_t skip = (size_t)samples * bps;
+            if (i + skip > len) break;
+            i += skip;
+        } else {
+            break; // unknown -> stop, don't desync
+        }
+    }
+
+    if (out.valid && g.onReading) {
+        g.lastReadingMs = millis();
+        g.onReading(out);
+    }
+}
+
+// ----------------- init state machine -----------------------------------------
+static void startInit() {
+    g.initStep = Internal::INIT_EXCHANGE;
+    setState(RadiaCode::State::Initializing);
+    // SET_EXCHANGE 0x01 0xFF 0x12 0xFF
+    static const uint8_t args[] = {0x01, 0xFF, 0x12, 0xFF};
+    if (!sendCommand(CMD_SET_EXCHANGE, args, sizeof(args))) {
+        log_e("SET_EXCHANGE failed to send");
+        g.client->disconnect();
+    }
+}
+
+static void advanceInit() {
+    if (g.initStep == Internal::INIT_EXCHANGE) {
+        g.initStep = Internal::INIT_SET_TIME;
+        // <BBBBBBBB> day, month, year-2000, 0, sec, min, hour, 0
+        time_t now = time(nullptr);
+        if (now < 1700000000) {
+            // Leave the detector RTC alone before GNSS or SNTP is available.
+            advanceInit();
+            return;
+        }
+        struct tm tmv;
+        gmtime_r(&now, &tmv);
+        uint8_t args[8] = {
+            (uint8_t)tmv.tm_mday,
+            (uint8_t)(tmv.tm_mon + 1),
+            (uint8_t)((tmv.tm_year + 1900) - 2000),
+            0,
+            (uint8_t)tmv.tm_sec,
+            (uint8_t)tmv.tm_min,
+            (uint8_t)tmv.tm_hour,
+            0,
+        };
+        sendCommand(CMD_SET_TIME, args, sizeof(args));
+        return;
+    }
+    if (g.initStep == Internal::INIT_SET_TIME) {
+        g.initStep = Internal::INIT_DEV_TIME0;
+        // WR_VIRT_SFR(VSFR_DEVICE_TIME, 0)
+        std::vector<uint8_t> args;
+        putU32LE(args, VSFR_DEVICE_TIME);
+        putU32LE(args, 0);
+        sendCommand(CMD_WR_VIRT_SFR, args.data(), args.size());
+        return;
+    }
+    if (g.initStep == Internal::INIT_DEV_TIME0) {
+        g.initStep = Internal::INIT_DONE;
+        setState(RadiaCode::State::Ready);
+        log_i("RadiaCode init complete");
+    }
+}
+
+// ----------------- connect flow -----------------------------------------------
+static bool finishConnect(NimBLEClient* client) {
+    // Negotiate larger MTU before service discovery. Default is 23 (legacy)
+    // which is enough for the e632... write/notify protocol BUT some Nordic-
+    // based peers (notably RadiaCode-110) close the link if no MTU exchange
+    // happens within the supervision window. Always-safe to ask for 247.
+    {
+        const uint16_t mtu = client->getMTU();
+        log_i("finishConnect: initial MTU=%u, requesting exchange", mtu);
+        // NimBLE-Arduino exposes setMTU only at device-init; the actual
+        // exchange happens automatically on first GATT op. Triggering a
+        // small read primes the exchange and gives the peer a chance to
+        // negotiate before our discovery flood.
+    }
+
+    // The RadiaCode-110 firmware requires the central to ATTEMPT SMP
+    // before it will answer the protocol commands -- without this call,
+    // char discovery succeeds but every SET_EXCHANGE write is silently
+    // ignored and the link drops at state=Initializing. The pairing
+    // itself ALWAYS fails on the 110 (rc=1283 "auth requirements") and
+    // we don't actually want a bond -- we just need to trigger the
+    // peer's policy bit. Failure here is non-fatal. The 102 also accepts
+    // this with no side effects.
+    {
+        log_i("finishConnect: securing link...");
+        const bool secOk = client->secureConnection();
+        log_i("finishConnect: secureConnection() -> %d", secOk ? 1 : 0);
+    }
+
+    auto* svc = client->getService(SVC_UUID);
+    if (!svc) {
+        log_e("service %s not found -- enumerating peer services for diagnostics:", SVC_UUID.toString().c_str());
+        #if defined(TRACKER_HW_V4_R2)
+        const auto* svcs = &client->getServices(true);
+#else
+        auto* svcs = client->getServices(true);
+#endif
+        if (svcs) {
+            for (auto* s : *svcs) {
+                log_e("  peer svc: %s", s->getUUID().toString().c_str());
+            }
+        }
+        // Reliability v0.6.0: do not halt auto-retry. The device will
+        // disconnect, fall back to the auto-scan loop, and retry forever.
+        log_w("service not found -- disconnecting and resuming auto-scan");
+        client->disconnect();
+        return false;
+    }
+    log_i("finishConnect: got service %s, looking up chars", SVC_UUID.toString().c_str());
+
+    // Force a single bulk char discovery for the service. Calling
+    // getCharacteristic(uuid) twice triggers two round-trips and on the
+    // RadiaCode-110 occasionally times out the second one. Doing one
+    // discover-all up front populates the cache for both subsequent
+    // lookups.
+    {
+        #if defined(TRACKER_HW_V4_R2)
+        const auto* chars = &svc->getCharacteristics(true);
+#else
+        auto* chars = svc->getCharacteristics(true);
+#endif
+        if (!chars || chars->empty()) {
+            log_e("bulk char discovery failed (got %u)",
+                  (unsigned)(chars ? chars->size() : 0));
+            // Reliability v0.6.0: do not halt auto-retry. Drop the link;
+            // the auto-scan loop will reconnect when the peer is ready.
+            log_w("char discovery failed -- disconnecting and resuming auto-scan");
+            client->disconnect();
+            return false;
+        }
+        log_i("finishConnect: discovered %u chars", (unsigned)chars->size());
+    }
+
+    g.writeChar  = svc->getCharacteristic(WRITE_UUID);
+    g.notifyChar = svc->getCharacteristic(NOTIFY_UUID);
+    if (!g.writeChar || !g.notifyChar) {
+        log_e("char not found (write=%p notify=%p) -- listing service chars:", g.writeChar, g.notifyChar);
+        #if defined(TRACKER_HW_V4_R2)
+        const auto* chars = &svc->getCharacteristics(true);
+#else
+        auto* chars = svc->getCharacteristics(true);
+#endif
+        if (chars) {
+            for (auto* c : *chars) {
+                log_e("  char: %s", c->getUUID().toString().c_str());
+            }
+        }
+        client->disconnect();
+        return false;
+    }
+    if (!g.notifyChar->subscribe(true, handleNotify)) {
+        log_e("subscribe failed"); client->disconnect(); return false;
+    }
+
+    // If we don't have a name yet (RadiaCode 110 doesn't broadcast it), read
+    // the GAP Device Name characteristic (0x2A00) of the Generic Access service
+    // (0x1800). This is what Android does when you tap "pair new device".
+    if (g.peerName.length() == 0) {
+        auto* gap = client->getService(NimBLEUUID((uint16_t)0x1800));
+        if (gap) {
+            auto* devNameChar = gap->getCharacteristic(NimBLEUUID((uint16_t)0x2A00));
+            if (devNameChar && devNameChar->canRead()) {
+                std::string n = devNameChar->readValue();
+                if (!n.empty()) {
+                    g.peerName = String(n.c_str());
+                    log_i("Resolved GAP device name: %s", n.c_str());
+                }
+            }
+        }
+    }
+
+    g.prefs.putString(PREFS_KEY_LAST_PEER, g.peerAddr);
+    delay(500);
+    startInit();
+    return true;
+}
+
+static void teardownClient() {
+    if (g.client) {
+        if (g.client->isConnected()) g.client->disconnect();
+        NimBLEDevice::deleteClient(g.client);
+        g.client = nullptr;
+    }
+}
+
+static void freshClient() {
+    teardownClient();
+    g.client = NimBLEDevice::createClient();
+    g.client->setClientCallbacks(&gClientCb, false);
+    // Slower interval (50-100 ms) aligns with RadiaCode's adv interval and
+    // greatly improves the chance the peer hears CONNECT_REQ. Old 15-30 ms
+    // intervals consistently produced status=13 timeouts.
+    // Supervision = 3000 * 10ms = 30s; the RadiaCode-110 takes longer than
+    // the previous 6s budget for initial service discovery (likely doing
+    // internal pairing setup) which caused link drops with rc=7 ENOTCONN.
+    g.client->setConnectionParams(40, 80, 0, 3000);
+#if defined(TRACKER_HW_V4_R2)
+    g.client->setConnectTimeout(6000); // NimBLE 2 uses milliseconds.
+#else
+    g.client->setConnectTimeout(6);
+#endif
+    // Force 1M PHY only. Default phyMask is 1M|2M|CODED -- some peripherals
+    // fail to ACK CONNECT_REQ when CODED PHY is offered if they don't
+    // support it on the BLE 5 secondary channel. RadiaCode peers are 1M.
+#if CONFIG_BT_NIMBLE_EXT_ADV
+    g.client->setConnectPhy(BLE_GAP_LE_PHY_1M_MASK);
+#endif
+}
+
+static bool connectToFound() {
+    // Atomically transfer ownership of foundDev so ScanCb on the other core
+    // cannot delete the object while we read its fields or pass it to connect().
+    portENTER_CRITICAL(&g.foundDevMux);
+    NimBLEAdvertisedDevice* capDev = g.foundDev;
+    g.foundDev = nullptr;
+    portEXIT_CRITICAL(&g.foundDevMux);
+    if (!capDev) return false;
+
+    g.peerAddr = capDev->getAddress().toString().c_str();
+    g.peerName = capDev->getName().c_str();
+    g.rssi     = capDev->getRSSI();
+    setState(RadiaCode::State::Connecting);
+
+    NimBLEScan* sc = NimBLEDevice::getScan();
+    if (sc->isScanning()) sc->stop();
+    delay(40);
+
+    freshClient();
+    g.linkDown = false;
+    g.lastReadingMs = 0;
+    xQueueReset(notifications);
+    packetLost = false;
+    const bool ok = g.client->connect(capDev, true);
+    delete capDev;
+    capDev = nullptr;
+    if (!ok) {
+        log_e("connect() failed");
+        return false;
+    }
+    return finishConnect(g.client);
+}
+
+// ----------------- public surface ---------------------------------------------
+void RadiaCode::begin(ReadingCb onReading, StateCb onState) {
+    notifications = xQueueCreate(24, sizeof(Notification));
+    if (!notifications) { log_e("BLE notification queue unavailable"); return; }
+    g.onReading = std::move(onReading);
+    g.onState   = std::move(onState);
+
+    g.prefs.begin(PREFS_NS, false);
+
+    // Restore pinned target. If set, auto-mode will only attempt to connect
+    // to this address. Cleared via the `forget` command.
+    {
+        String pinned = g.prefs.getString(PREFS_KEY_PINNED, "");
+        if (pinned.length()) {
+            g.pinnedAddr = std::string(pinned.c_str());
+            log_i("Pinned target restored from prefs: %s", g.pinnedAddr.c_str());
+        }
+    }
+
+    // Restore auto-grab name pattern (set via `t <pattern>` command).
+    {
+        String pat = g.prefs.getString("grab_pat", "");
+        if (pat.length()) {
+            g.grabPattern = std::string(pat.c_str());
+            log_i("Auto-grab pattern restored: '%s'", g.grabPattern.c_str());
+        }
+    }
+
+    // Match Bluedroid's scan duplicate behaviour (per-device, not per-data).
+    // RadiaCode-110 uses BT5 chained ext-adv; default per-data filtering
+    // drops AUX packets and the controller never sees the full adv set.
+    // Must be called BEFORE NimBLEDevice::init().
+#if !defined(TRACKER_HW_V4_R2)
+    NimBLEDevice::setScanFilterMode(CONFIG_BTDM_SCAN_DUPL_TYPE_DEVICE);
+    NimBLEDevice::setScanDuplicateCacheSize(200);
+#endif
+
+    NimBLEDevice::init("htit-tracker");
+
+    // Request larger ATT MTU. Default is 23 (legacy) which forces 20-byte
+    // payloads. RadiaCode-110 closes the link if the peer doesn't negotiate
+    // a larger MTU within the supervision window. 247 is the max NimBLE
+    // supports.
+    NimBLEDevice::setMTU(247);
+
+    // Max TX power on ALL power categories. Default setPower() only changes
+    // the "default" category; ADV/SCAN/CONN may still use lower power.
+    // The Heltec V3 board shares its 2.4GHz path with the LoRa front-end
+    // and benefits from explicit max power on the CONN category in
+    // particular -- low conn-TX power is a known cause of CONNECT_REQ
+    // not reaching the peer despite scan working fine.
+#if defined(TRACKER_HW_V4_R2)
+    NimBLEDevice::setPower(9);
+#else
+    NimBLEDevice::setPower(ESP_PWR_LVL_P9, ESP_BLE_PWR_TYPE_DEFAULT);
+    NimBLEDevice::setPower(ESP_PWR_LVL_P9, ESP_BLE_PWR_TYPE_SCAN);
+    NimBLEDevice::setPower(ESP_PWR_LVL_P9, ESP_BLE_PWR_TYPE_CONN_HDL0);
+#endif
+
+    // Just-Works security advertisement. The RadiaCode-110 protocol
+    // appears to require the central to attempt SMP at connect time
+    // (without it, every SET_EXCHANGE write is ignored). The pairing
+    // itself always fails -- we don't bond. Each failed SMP attempt
+    // appears to compound on the 110 firmware (user-observed soft-brick
+    // requiring power-cycle), so finishConnect() also caps the number
+    // of attempts per boot via g.connAttempts.
+    NimBLEDevice::setSecurityIOCap(BLE_HS_IO_NO_INPUT_OUTPUT);
+    NimBLEDevice::setSecurityAuth(/*bonding=*/false, /*mitm=*/false, /*sc=*/true);
+
+    // Silence chatty NimBLE info logs (per-packet adv updates) so the
+    // serial console stays readable. Our own state/match/connect logs
+    // still print at INFO level via log_i / Serial.printf.
+    esp_log_level_set("NimBLEScan",   ESP_LOG_WARN);
+    esp_log_level_set("NimBLEDevice", ESP_LOG_WARN);
+    esp_log_level_set("NimBLEClient", ESP_LOG_WARN);
+    esp_log_level_set("NimBLEAdvertisedDevice", ESP_LOG_WARN);
+
+    setState(State::Idle);
+}
+
+void RadiaCode::loop() {
+    if (!notifications) return;
+    if (g.linkDown.exchange(false)) {
+        g.writeChar = nullptr;
+        g.notifyChar = nullptr;
+        g.awaitingResponse = false;
+        g.expectedLen = -1;
+        g.respBuffer.clear();
+        g.initStep = Internal::INIT_NONE;
+        g.lastReadingMs = 0;
+        xQueueReset(notifications);
+        if (!g.manualScanActive) setState(State::Disconnected);
+    }
+    Notification part;
+    while (xQueueReceive(notifications, &part, 0) == pdTRUE && !packetLost)
+        consumeNotification(part.bytes, part.size);
+    const uint32_t now = millis();
+    if (packetLost.exchange(false) ||
+        (g.awaitingResponse && delivery::due(now, g.activeDeadlineMs)) ||
+        (g.state == State::Initializing && now - g.stateSince >= 50000)) {
+        TRACK_EVENT("BLE", "recovery cmd=%04x state=%u", (unsigned)g.activeCmd, (unsigned)g.state);
+        log_w("BLE recovery cmd=%04x state=%u", g.activeCmd, (unsigned)g.state);
+        g.awaitingResponse = false;
+        g.expectedLen = -1;
+        g.respBuffer.clear();
+        if (g.client && g.client->isConnected()) g.client->disconnect();
+        setState(State::Disconnected);
+        return;
+    }
+
+    // Manual picker scan: keep scanning continuously while picker is open.
+    // Each underlying NimBLE scan runs ~6s, then we restart it -- this lets
+    // devices that powered on AFTER the user opened the picker still be
+    // discovered, and gives more chances to catch a slowly-advertising peer.
+    if (g.manualScanActive) {
+        NimBLEScan* scan = NimBLEDevice::getScan();
+        if ((int32_t)(now - g.manualScanDeadline) >= 0) {
+            // Soft deadline reached -- stop. Caller can poll
+            // isManualScanComplete() to see we're done. Keep results.
+            scan->stop();
+            g.manualScanActive = false;
+            // Transition out of Scanning so auto-mode loop below can resume
+            // continuous scan / reconnect attempts. Without this the tracker
+            // sits idle (state stuck on Scanning) until the next user command.
+            setState(State::Disconnected);
+        } else if (!scan->isScanning()) {
+            // Restart scan -- previous burst finished but deadline not hit yet.
+            // is_continue=true preserves the merged adv+scan-response table so
+            // names resolved from scan responses are NOT lost on restart.
+            // Window == Interval = 100% scan duty cycle, maximises chance of
+            // catching slow advertisers and their scan responses.
+            scan->setActiveScan(true);
+            scan->setInterval(160);
+            scan->setWindow(160);
+            scan->setDuplicateFilter(false);
+            #if defined(TRACKER_HW_V4_R2)
+            scan->start(0, true);
+#else
+            scan->start(0, nullptr, /*is_continue=*/true);
+#endif
+        }
+
+        // The callback is the sole result producer. Never traverse a
+        // NimBLE result list while it may be changing on the other core.
+        return;
+    }
+
+    // Drive scan/reconnect when not connected (non-blocking async auto-mode).
+    // Previously doScan() blocked the main loop for RADIACODE_SCAN_MS (8 s)
+    // every ~13 seconds during BLE reconnect cycling. This starved the button
+    // state machine (confirmStopPending_ expired unnoticed) and made menus
+    // unresponsive. The scan now runs in the BLE stack task; loop() just polls
+    // g.foundDev each call. connectToFound() still blocks (~1-5 s) but only
+    // fires once per reconnect, not once per scan window.
+    //
+    // IMPORTANT: State::Scanning is included here intentionally. When the async
+    // scan starts we call setState(Scanning) but must still manage the scan on
+    // every subsequent loop() call (check g.foundDev, check deadline). Without
+    // Scanning in this condition the management block is skipped entirely once
+    // the scan starts, leaving the device stuck in Scanning state indefinitely.
+    if (g.state == State::Idle || g.state == State::Disconnected ||
+        g.state == State::Scanning) {
+        // Reliability v0.6.0: autoRetryHalted is intentionally never set
+        // anymore -- the device retries forever as long as it has power.
+        // The field is retained for ABI compatibility and may be removed in
+        // a future cleanup pass.
+
+        NimBLEScan* scan = NimBLEDevice::getScan();
+        static uint32_t nextAutoScan = 0;
+
+        if (g.autoScanActive) {
+            bool found;
+            portENTER_CRITICAL(&g.foundDevMux);
+            found = g.foundDev != nullptr;
+            portEXIT_CRITICAL(&g.foundDevMux);
+            if (found) {
+                // ScanCb captured a matching device; stop the scan and connect.
+                scan->stop();
+                g.autoScanActive = false;
+                const bool ok = connectToFound();  // blocks ~1-5 s per reconnect
+                if (!ok && g.state == State::Connecting) {
+                    setState(State::Disconnected);
+                }
+                if (!ok) {
+                    nextAutoScan = millis() + cfg::RADIACODE_RECONNECT_MS;
+                }
+            } else if ((int32_t)(now - g.autoScanDeadline) >= 0 ||
+                       !scan->isScanning()) {
+                // Scan window elapsed (or NimBLE finished naturally); no match.
+                if (scan->isScanning()) scan->stop();
+                g.autoScanActive = false;
+                setState(State::Disconnected);
+                nextAutoScan = millis() + cfg::RADIACODE_RECONNECT_MS;
+            }
+            return;
+        }
+
+        // Start a fresh async scan once the inter-scan cooldown elapses.
+        if ((int32_t)(now - nextAutoScan) >= 0) {
+            setState(State::Scanning);
+            // Clear any stale foundDev under spinlock -- ScanCb on Core 0 may
+            // have written it concurrently since the last loop() call.
+            portENTER_CRITICAL(&g.foundDevMux);
+            if (g.foundDev) { delete g.foundDev; g.foundDev = nullptr; }
+            portEXIT_CRITICAL(&g.foundDevMux);
+            #if defined(TRACKER_HW_V4_R2)
+            scan->setScanCallbacks(&gScanCb, true);
+#else
+            scan->setAdvertisedDeviceCallbacks(&gScanCb, true);
+#endif
+            scan->setActiveScan(true);
+            scan->setInterval(100);
+            scan->setWindow(99);
+            scan->setDuplicateFilter(false);
+            scan->setMaxResults(0);
+            #if defined(TRACKER_HW_V4_R2)
+            scan->start(cfg::RADIACODE_SCAN_MS, false);
+#else
+            scan->start(cfg::RADIACODE_SCAN_MS / 1000, nullptr, false);
+#endif  // async
+            g.autoScanActive   = true;
+            g.autoScanDeadline = millis() + cfg::RADIACODE_SCAN_MS;
+        }
+        return;
+    }
+
+    if (g.state == State::Ready && !g.awaitingResponse) {
+        if ((now - g.lastPollMs) >= cfg::RADIACODE_POLL_MS) {
+            g.lastPollMs = now;
+            std::vector<uint8_t> args;
+            putU32LE(args, VS_DATA_BUF);
+            sendCommand(CMD_RD_VIRT_STRING, args.data(), args.size());
+        }
+    }
+
+    // Reliability v0.6.0: BLE link-health watchdog. If we're Ready but have
+    // received no notification for cfg::RADIACODE_LINK_STALL_MS, force a
+    // disconnect so the auto-scan loop can recover. NimBLE's supervision
+    // timeout is in the hundreds of ms range but can be silently extended
+    // when the peer half-closes the channel without sending LL_TERMINATE;
+    // this watchdog catches that case.
+    if (g.state == State::Ready &&
+        (now - (g.lastReadingMs ? g.lastReadingMs : g.stateSince)) > cfg::RADIACODE_LINK_STALL_MS) {
+        TRACK_EVENT("BLE", "link_stall disconnect=1");
+        log_w("link stall: no reading for %ums in Ready -- forcing disconnect",
+              (unsigned)(now - g.lastReadingMs));
+        if (g.client && g.client->isConnected()) g.client->disconnect();
+        g.lastReadingMs = 0;  // arm once per stall
+    }
+}
+
+void RadiaCode::startManualScan(uint32_t durMs) {
+    // Tear down any existing connection first. NimBLE disconnect is async,
+    // so give it a brief moment to free the controller before we start
+    // scanning -- otherwise the scanner can miss early adv packets.
+    if (g.client && g.client->isConnected()) {
+        g.client->disconnect();
+        for (int i = 0; i < 30 && g.client->isConnected(); ++i) delay(10);
+    }
+    NimBLEScan* scan = NimBLEDevice::getScan();
+    scan->stop();
+    scan->clearResults();
+    { std::lock_guard<std::mutex> lock(g.scanLock); g.scanResults.clear(); }
+    g.autoScanActive = false;
+    portENTER_CRITICAL(&g.foundDevMux);
+    auto* stale = g.foundDev;
+    g.foundDev = nullptr;
+    portEXIT_CRITICAL(&g.foundDevMux);
+    delete stale;
+
+    g.manualScanActive = true;
+    g.manualScanDeadline = millis() + durMs;
+    setState(State::Scanning);
+
+    #if defined(TRACKER_HW_V4_R2)
+            scan->setScanCallbacks(&gScanCb, true);
+#else
+            scan->setAdvertisedDeviceCallbacks(&gScanCb, true);
+#endif
+    scan->setActiveScan(true);
+    // window < interval so the BLE radio can switch advertising channels.
+    // window==interval prevents channel hopping and silently misses
+    // peripherals advertising on other channels (RadiaCode 110 was
+    // observed only by the auto-scan with these gentler params).
+    scan->setInterval(160);   // 100ms
+    scan->setWindow(99);      // ~62% duty, allows ch hop
+    scan->setDuplicateFilter(false);   // get scan responses w/ names
+    #if defined(TRACKER_HW_V4_R2)
+            scan->start(0, false);
+#else
+            scan->start(0, nullptr, false);
+#endif   // run until loop() stops it
+}
+
+bool RadiaCode::isManualScanActive() const   { return g.manualScanActive; }
+bool RadiaCode::isManualScanComplete() const {
+    return !g.manualScanActive && !getScanResults().empty();
+}
+std::vector<RadiaCode::ScanResult> RadiaCode::getScanResults() const {
+    std::lock_guard<std::mutex> lock(g.scanLock);
+    return g.scanResults;
+}
+bool RadiaCode::connectTo(const std::string& address) {
+    return connectTo(address, 0);
+}
+bool RadiaCode::connectTo(const std::string& address, uint8_t addrType) {
+    (void)addrType;  // use the address type of the actual connectable advertisement
+    if (g.client && g.client->isConnected()) g.client->disconnect();
+    NimBLEDevice::getScan()->stop();
+    g.autoScanActive = false;
+    g.manualScanActive = false;
+    g.autoRetryHalted = false;
+    // Pin this address so auto-mode stops chasing imposter peers and a
+    // reboot continues trying the same target.
+    g.pinnedAddr = address;
+    g.prefs.putString(PREFS_KEY_PINNED, String(address.c_str()));
+    log_i("Pinned target -> %s", address.c_str());
+    NimBLEDevice::getScan()->stop();
+    setState(State::Disconnected);
+    return true;
+}
+void RadiaCode::cancelManualScan() {
+    g.manualScanActive = false;
+    g.autoScanActive = false;
+    NimBLEDevice::getScan()->stop();
+    if (g.client && g.client->isConnected()) g.client->disconnect();
+    setState(State::Disconnected);
+}
+
+void RadiaCode::requestScan() {
+    if (g.client && g.client->isConnected()) g.client->disconnect();
+    setState(State::Disconnected);
+}
+
+void RadiaCode::disconnectAndForget() {
+    g.prefs.remove(PREFS_KEY_LAST_PEER);
+    g.prefs.remove(PREFS_KEY_PINNED);
+    g.prefs.remove("grab_pat");
+    g.pinnedAddr.clear();
+    g.grabPattern.clear();
+    g.autoRetryHalted = false;
+    if (g.client && g.client->isConnected()) g.client->disconnect();
+}
+
+void RadiaCode::setNameGrabPattern(const std::string& pattern) {
+    g.grabPattern = pattern;
+    g.autoRetryHalted = false;
+    if (pattern.empty()) {
+        g.prefs.remove("grab_pat");
+        log_i("Auto-grab pattern cleared");
+    } else {
+        g.prefs.putString("grab_pat", String(pattern.c_str()));
+        log_i("Auto-grab pattern set: '%s' -- will pin+connect first connectable peer matching", pattern.c_str());
+    }
+    // Force a fresh scan so the watcher engages immediately.
+    if (g.client && g.client->isConnected()) g.client->disconnect();
+    setState(State::Disconnected);
+}
+
+void RadiaCode::disconnectKeepPin() {
+    log_i("disconnectKeepPin(): dropping link, pin retained (%s)", g.pinnedAddr.c_str());
+    if (g.client && g.client->isConnected()) g.client->disconnect();
+    setState(State::Disconnected);
+}
+
+RadiaCode::State  RadiaCode::state()       { return g.state; }
+const String&     RadiaCode::peerAddress() { return g.peerAddr; }
+const String&     RadiaCode::peerName()    { return g.peerName; }
+int               RadiaCode::rssi()        { return g.rssi; }

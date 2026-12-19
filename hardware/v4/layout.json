@@ -1,0 +1,32 @@
+{
+  "status": "FIT PROTOTYPE - dimensions of battery, GPS carrier and button positions must be measured",
+  "battery_mm": [
+    65,
+    36,
+    10
+  ],
+  "battery_dimensions_confirmed": false,
+  "battery_rating": "User reports 3000 mAh, 3.7 V, 11.1 Wh; label unclear",
+  "gps_carrier_mm": [
+    18,
+    18,
+    8
+  ],
+  "gps_dimensions_confirmed": false,
+  "board_mm": [
+    51.7,
+    25.4,
+    10.7
+  ],
+  "case_mm": [
+    75,
+    41,
+    29
+  ],
+  "button_x": -31.5,
+  "button_y": 9.8,
+  "button_contact_z": 10.5,
+  "button_positions_confirmed": false,
+  "lora_mount": true,
+  "lora_bore_diameter_mm": 6.4
+}
