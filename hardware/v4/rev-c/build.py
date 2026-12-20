@@ -111,6 +111,28 @@ for sign in (-1,1):
     upper=box(-33.4,12.0,12.8,18.7,14.6,13.6)
     if sign<0:web=web.mirror((0,1,0));lower=lower.mirror((0,1,0));upper=upper.mirror((0,1,0))
     car+=web+lower+upper
+# Sled-only retention: actual PCB side shoulders end at X14.609, not nose X18.419.
+# Preserve the physically confirmed board/screen datums; 0.15mm clearance each end.
+rear_stops=M();front_latches=M()
+for sign in (-1,1):
+    stop=box(14.759,11.0,10.0,17.0,14.6,13.6)
+    pocket=rr(-33.91,7.4,5.9,-16.0,11.99,9.85,.6)
+    beam=box(-33.9,7.8,6.0,-15.5,9.8,6.8)
+    beam+=box(-33.9,7.8,6.0,-31.9,11.8,6.8)
+    points=[]
+    for y in (11.0,11.8):
+        rear=y-43.961
+        front=max(rear-.9,-33.45)  # Keep existing cap stop clear; thicken tooth toward outer end.
+        points.extend([(front,y,6.6),(rear,y,6.6),
+                       (rear,y,12.1),(front,y,10.7)])
+    tooth=tm.convex.convex_hull(np.array(points))
+    beam+=M(md.Mesh64(tooth.vertices.copy(),tooth.faces.astype('uint64')))
+    if sign<0:
+        stop=stop.mirror((0,1,0));pocket=pocket.mirror((0,1,0));beam=beam.mirror((0,1,0))
+    car-=pocket
+    rear_stops+=stop;front_latches+=beam
+car+=rear_stops
+car+=front_latches
 # Board front stops at actual PCB front corner band, clear of USB and JSTs.
 for y in (-11.9,11.9):cap+=box(-34.6,y-.7,10.0,-33.57,y+.7,13.6)
 # End cap bears on carriage's front face, not electronics. 0.3mm shim lands.
@@ -215,8 +237,11 @@ save('04_Board_GPS_keeper',keeper)
 save('12_Battery_connector_guard',guard)
 # Conservative geometry from vendor STEP component bounding boxes. Header pins omitted.
 raw=json.loads((R/'board-components.json').read_text())
-bodies=[]
+outline=json.loads((R/'pcb-outline.json').read_text())
+pcb=md.CrossSection(outline['points_mm']).extrude(1.55871926).translate((-32,0,10.94128074))
+bodies=[pcb]
 for item in raw:
+    if item['id']==0:continue  # Exact outer contour replaces the misleading PCB bounding box.
     x,a,y,b,z,c=item['bounds']
     if min(a-x,b-y,c-z)<.0001:continue
     bodies.append(box(x-32,y,z+12.5,a-32,b,c+12.5))
@@ -270,7 +295,14 @@ for dx in np.linspace(-90,0,181):
     clear(assembly.translate((float(dx),0,0)),sma,f'cartridge clears mounted LoRa x={dx:.1f}')
 for dx in np.linspace(-75,0,76):clear(battery_void.translate((float(dx),0,0)),shell+car+guard+sma,f'battery insertion x={dx:.1f}')
 # Board loads from USB end; GPS is already installed, keeper added afterward.
-for dx in np.linspace(-60,0,121):clear(board.translate((float(dx),0,0)),car,f'board insertion x={dx:.1f}')
+# Rigid translated latch fixture checks clearance with pads held down, not flexure FEA.
+loading_car=(car-front_latches)+front_latches.translate((0,0,-1.6))
+for dx in np.linspace(-60,0,121):clear(board.translate((float(dx),0,0)),loading_car,f'board insertion with catches depressed x={dx:.1f}')
+for dx in (-.5,.5):
+    obstacle=front_latches if dx<0 else rear_stops
+    assert (pcb.translate((dx,0,0))^obstacle).volume()>.01
+    checks.append({'check':'PCB axial retention '+str(dx),'blocked':True})
+for dx in (-.149,.149):clear(board.translate((dx,0,0)),car,'PCB nominal endplay '+str(dx))
 for dx in np.linspace(-24,0,49):clear(gps.translate((float(dx),0,0)),car,f'GPS insertion x={dx:.1f}')
 for dz in np.linspace(0,25,51):
     clear(keeper.translate((0,0,float(dz))),car+board+gps,'keeper lowering z='+str(dz))

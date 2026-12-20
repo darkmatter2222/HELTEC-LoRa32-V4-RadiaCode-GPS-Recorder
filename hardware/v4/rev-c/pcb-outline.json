@@ -1,0 +1,62 @@
+{
+  "source": "https://resource.heltec.cn/download/WiFi_LoRa_32_V4/3D/HTIT-WB32LAF_V4.3.1%281%29.step",
+  "description": "Outer perimeter of first solid PCB top face; mounting holes filled conservatively. Local coordinates, assembly translation X=-32 Z=12.5.",
+  "points_mm": [
+    [
+      -1.27,
+      -10.541
+    ],
+    [
+      0.889,
+      -12.7
+    ],
+    [
+      46.609,
+      -12.7
+    ],
+    [
+      46.609,
+      -8.89
+    ],
+    [
+      50.419,
+      -5.08
+    ],
+    [
+      50.419,
+      5.08
+    ],
+    [
+      46.609,
+      8.89
+    ],
+    [
+      46.609,
+      12.7
+    ],
+    [
+      0.889,
+      12.7
+    ],
+    [
+      -1.27,
+      10.541
+    ],
+    [
+      -1.27,
+      5.271
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      -4
+    ],
+    [
+      -1.27,
+      -5.271
+    ]
+  ]
+}
