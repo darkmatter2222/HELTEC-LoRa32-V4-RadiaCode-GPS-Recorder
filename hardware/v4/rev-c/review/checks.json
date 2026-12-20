@@ -2,6 +2,10 @@
   "status": "NOMINAL GEOMETRY ONLY; physical fit and flexible cables not qualified",
   "checks": [
     {
+      "check": "regression: old cap obstructed battery cable",
+      "old_overlap_mm3": 210.238
+    },
+    {
       "check": "shell vs mated plug reservations",
       "overlap_mm3": 0.0
     },
@@ -31,6 +35,10 @@
     },
     {
       "check": "04_Board_GPS_keeper leaves full V2 battery bay",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "12_Battery_connector_guard leaves full V2 battery bay",
       "overlap_mm3": 0.0
     },
     {
@@ -95,6 +103,321 @@
     },
     {
       "check": "LoRa wide base seated under GPS",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery guard seated and captured",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "coax riser avoids cell and printed parts",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard blocked rearward by shell and upward by sled"
+    },
+    {
+      "check": "guard slides below installed sled x=-75.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-74.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-73.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-72.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-71.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-70.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-69.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-68.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-67.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-66.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-65.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-64.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-63.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-62.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-61.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-60.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-59.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-58.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-57.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-56.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-55.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-54.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-53.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-52.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-51.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-50.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-49.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-48.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-47.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-46.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-45.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-44.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-43.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-42.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-41.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-40.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-39.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-38.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-37.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-36.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-35.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-34.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-33.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-32.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-31.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-30.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-29.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-28.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-27.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-26.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-25.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-24.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-23.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-22.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-21.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-20.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-19.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-18.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-17.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-16.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-15.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-14.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-13.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-12.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-11.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-10.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-9.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-8.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-7.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-6.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-5.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-4.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-3.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-2.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=-1.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "guard slides below installed sled x=0.0",
       "overlap_mm3": 0.0
     },
     {
@@ -3562,6 +3885,406 @@
       "overlap_mm3": 0.0
     },
     {
+      "check": "power cable vs fixed components -1",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-12.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-11.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-11.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-11.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-11.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-10.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-10.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-10.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-10.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-9.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-9.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-9.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-9.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-8.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-8.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-8.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-8.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-7.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-7.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-7.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-7.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-6.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-6.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-6.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-6.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-5.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-5.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-5.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-5.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-4.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-4.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-4.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-4.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-3.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-3.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-3.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-3.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-2.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-2.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-2.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-2.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-1.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-1.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-1.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-1.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-0.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-0.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=-0.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable -1 x=0.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "power cable vs fixed components 1",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-12.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-11.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-11.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-11.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-11.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-10.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-10.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-10.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-10.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-9.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-9.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-9.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-9.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-8.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-8.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-8.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-8.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-7.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-7.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-7.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-7.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-6.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-6.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-6.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-6.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-5.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-5.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-5.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-5.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-4.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-4.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-4.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-4.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-3.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-3.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-3.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-3.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-2.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-2.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-2.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-2.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-1.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-1.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-1.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-1.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-0.75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-0.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=-0.25",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap clears power cable 1 x=0.0",
+      "overlap_mm3": 0.0
+    },
+    {
       "check": "keeper screw head -11.5",
       "overlap_mm3": 0.0
     },
@@ -3608,7 +4331,7 @@
     {
       "check": "compact case envelope",
       "mm": [
-        88,
+        97,
         43,
         27.2
       ]
@@ -3616,6 +4339,9 @@
     {
       "check": "closed device in new cradle",
       "overlap_mm3": 0.0
+    },
+    {
+      "check": "lowered cradle front stop still arrests device"
     },
     {
       "check": "preserved mount clearance 05_Jaw_upper",

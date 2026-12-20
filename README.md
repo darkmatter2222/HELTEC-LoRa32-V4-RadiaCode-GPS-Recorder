@@ -40,11 +40,11 @@ A compact, battery-powered recorder for **RadiaCode measurements and GPS tracks*
 
 ## See the rebuilt enclosure
 
-![Same-scale comparison of printed revision B and compact revision C](hardware/v4/rev-c/review/comparison.png)
+![Same-scale comparison of printed revision B and revision C.1](hardware/v4/rev-c/review/comparison.png)
 
-![Revision C closed case, captured carriage and preserved ball mount](docs/assets/enclosure-gallery.png)
+![Revision C.1 closed case, captured carriage and preserved ball mount](docs/assets/enclosure-gallery.png)
 
-**Revision C: 88 × 43 × 27.2 mm—20.2% less bounding-box volume than revision B.** The owner confirmed revision B’s sled and button fit; this revision reduces the bulky shell, corrects the screen border and enlarges the LoRa base pocket. It retains side loading, keeps the proven **69 × 37 × 11 mm V2 battery channel**, and adds PCB edge rails, a separate GPS cradle, an open LoRa bulkhead port, and reinforced integral flexure buttons. The GPS ceramic faces the outer cover and is retained by its PCB ends, away from the main board. Sloping rounded shoulders and a lower roof reduce the box profile. The centered LoRa connector enters from the USB opening into a 12.2 mm base pocket below GPS; print the small bulkhead gauge first.
+**Revision C.1 adds a real battery-wire route and isolates the pouch from the pigtail.** The main body remains 88 × 43 × 27.2 mm; local 3 mm cable pocket and 6 mm nose stand-off make the maximum envelope 97 × 43 × 27.2 mm. The cap has a rounded power-lead channel, the LoRa mounting face moves outward, and a removable keyed guard closes the battery-stop gap. A separate coax riser keeps the antenna lead out of the battery bay. The proven board/GPS positions, button and screen datums remain unchanged.
 
 The installed windshield ball and split jaws remain byte-identical. The larger device uses a new cradle. The back stays flush; the optional LoRa port is a reinforced, closed pilot in the GPS nose.
 
@@ -63,6 +63,8 @@ The installed windshield ball and split jaws remain byte-identical. The larger d
 ![Guided electronics carriage and integral-button cap](hardware/v4/rev-c/review/carriage.png)
 
 ![Open LoRa connector hole](hardware/v4/rev-c/review/lora-port.png)
+
+![Power-wire routing inside the cap](hardware/v4/rev-c/review/power-routing.png)
 
 ![Integral flexure buttons](hardware/v4/rev-c/review/buttons.png)
 
@@ -239,7 +241,7 @@ If `TRACKER_FIXTURE` is unset, fixture replay can be skipped; do not report that
 |---|---|
 | [`src/`](src) | Firmware, board configuration, OLED, GPS, BLE, storage, upload and tailnet adapter |
 | [`boards/`](boards) | Explicit V4 R2 board definition |
-| [`hardware/v4/`](hardware/v4) | Revision C compact rail enclosure, fit coupons, source and assembly review |
+| [`hardware/v4/`](hardware/v4) | Revision C.1 rail enclosure with cable routing, fit coupons, source and assembly review |
 | [`hardware/legacy-mount-rev02/`](hardware/legacy-mount-rev02) | Preserved car-mount reference |
 | [`api/`](api) · [`web/`](web) | Ingest service and session viewer |
 | [`test/`](test) · [`scripts/`](scripts) | Logic tests, replay checks, diagnostics and documentation tools |

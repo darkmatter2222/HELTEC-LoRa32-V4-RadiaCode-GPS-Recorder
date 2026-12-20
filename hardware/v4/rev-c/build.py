@@ -1,4 +1,4 @@
-"""Clean-sheet V4 rail enclosure, rev C. Units mm. Nominal CAD, not physical qualification.
+"""Clean-sheet V4 rail enclosure, rev C.1. Units mm. Nominal CAD, not physical qualification.
 Do not regenerate the rejected rev-A prototype. Run this file from any directory.
 """
 from pathlib import Path
@@ -68,7 +68,7 @@ for sign in (-1,1):
     if sign<0:r=r.mirror((0,1,0));shelf=shelf.mirror((0,1,0));upper=upper.mirror((0,1,0))
     shell+=r+shelf+upper
 # Battery end stop at the same finished bay length as V2; no loading of pouch by screws.
-shell+=box(34.5,-18.5,-5.5,36.0,18.5,5.5)
+shell+=box(34.5,-18.5,-5.5,37.5,18.5,5.5)
 for y in (-15.0,15.0):shell+=box(46.6,y-1.2,6.0,47.2,y+1.2,8.2)
 # Two M3 x 10 end-cap screws: 4mm-long x4.6OD insert in continuous side rails.
 for y in (-17.8,17.8):
@@ -79,6 +79,11 @@ for y in (-17.8,17.8):
 cap-=rr(-38.0,-10.0,3.0,-34.4,10.0,11.2,1.0)
 # Side galleries lead battery wires around the pack's protected end.
 cap-=rr(-37.5,-18.5,-4.0,-34.4,18.5,5.5,1.0)
+# Rounded front-side reliefs admit the sideways pack leads without pinching at the seam.
+for sy in (-1,1):
+    notch=rr(-34.6,16.3,-2.5,-31.0,19.7,2.5,.8)
+    if sy<0:notch=notch.mirror((0,1,0))
+    shell-=notch
 # Broad center stop bears on pack end, not on its leads.
 cap+=box(-35.2,-12,-4.5,-34.5,12,-2.5)
 # Integral cap flexures: 3.6mm-wide spring webs, flared roots and 1.6mm button faces.
@@ -144,18 +149,70 @@ keeper+=box(26.0,-11.5,16.7,27.6,11.5,17.9)
 for y in (-11.5,11.5):keeper+=box(26.0,y-1.0,11.4,27.6,y+1.0,17.9)
 # LoRa now sits below the GPS, centered across the nose, accessible from USB end.
 # 12.2mm-wide base pocket, 6.4mm threaded-shank through-hole. No blind 8mm recess.
-shell-=xcyl(6.1,36.2,10.5,0,.7)+xcyl(3.2,46.5,3.0,0,.7)
+# Local 6mm nose stand-off moves the actual connector away from the battery.
+shell+=cqmesh(cq.Workplane('YZ').circle(7.7).extrude(7.5).edges().fillet(.4).val().translate((47,0,.7)))
+shell-=xcyl(6.1,36.2,16.3,0,.7)+xcyl(3.2,52.5,3.0,0,.7)
 # Broad battery stop pads remain either side; center channel lets the connector pass.
-shell-=box(34.4,-6.3,-5.5,36.2,6.3,7.0)
+shell-=box(34.4,-7.4,-5.5,37.6,7.4,7.0)
+# A separate keyed guard closes the loading passage after the connector is fitted.
+for sy in (-1,1):
+    groove=box(34.4,7.2,-5.5,36.3,8.4,6.0)
+    if sy<0:groove=groove.mirror((0,1,0))
+    shell-=groove
+guard=cqmesh(cq.Workplane('XY').box(1.6,14.4,11.2).edges().fillet(.35).val().translate((35.3,0,.1)))
+for sy in (-1,1):
+    key=box(34.9,7.0,-5.2,36.2,8.2,5.3)
+    if sy<0:key=key.mirror((0,1,0))
+    guard+=key
 # Bridge above the connector base supports GPS; rail datum and battery void unchanged.
 car+=box(36.2,-7.0,6.6,46.5,7.0,8.6)
 car-=xcyl(6.1,36.2,10.5,0,.7)
-sma=xcyl(5.8,39.0,7.5,0,.7)+xcyl(3.05,46.5,6.0,0,.7)
+sma=xcyl(5.8,40.5,12.0,0,.7)+xcyl(3.05,52.5,6.0,0,.7)
 # Wi-Fi antenna remains loose in the side space: no sleeve, shelves, or locating tabs.
+# C.1 front cable pocket: rounded 3mm projection below USB; neither battery nor board moves.
+original_cap=cap
+cap+=cqmesh(cq.Workplane('YZ').rect(41.6,15.3).extrude(4.3).edges().fillet(1.2).val().translate((-42.5,0,3.35)))
+# Paired-wire fixture (4.0mm bundle) and 5.0mm open-backed channel, mirrored for either lead exit.
+points=[(-34.7,17,0),(-35.2,17,0)]
+for a in np.linspace(math.pi/2,math.pi,13)[1:]:points.append((-35.2+3.5*math.cos(a),13.5+3.5*math.sin(a),0))
+points.append((-38.7,0,0))
+for a in np.linspace(0,math.pi/2,13)[1:]:points.append((-38.7,-4.5*math.sin(a),4.5*(1-math.cos(a))))
+points.append((-38.7,-4.5,5.8))
+for a in np.linspace(math.pi,math.pi/2,13)[1:]:points.append((-35.7+3*math.cos(a),-4.5,5.8+3*math.sin(a)))
+def cable_sweep(points,r,open_back=False):
+    seg=[]
+    for a,b in zip(points[:-1],points[1:]):
+        balls=[M.sphere(r,20).translate(a),M.sphere(r,20).translate(b)]
+        if open_back:balls += [M.sphere(r,20).translate((q[0]+8,q[1],q[2])) for q in (a,b)]
+        seg.append(M.batch_hull(balls))
+    return union(seg)
+wire=cable_sweep(points,2.0)
+channel=cable_sweep(points,2.5,True)
+cap-=channel+channel.mirror((0,1,0))
+# Reopen access features through the new local pocket.
+cap-=rr(-45,-6.5,10.8,-32,6.5,17.0,.6)
+for y in (-17.8,17.8):cap-=xcyl(1.7,-45,12,y,11)+xcyl(2.9,-45,8.5,y,11)
+# Original end cap demonstrably intersects the newly modeled cable path.
+assert (wire^original_cap).volume()>1.0
+checks.append({'check':'regression: old cap obstructed battery cable','old_overlap_mm3':round((wire^original_cap).volume(),3)})
+mesh(wire).export(V/'power-cable-fixture.stl')
+mesh(sma).export(V/'lora-connector-fixture.stl')
+# Dedicated coax riser keeps the pigtail lead out of the battery bay.
+car-=cyl(2.0,5.5,4,39,12)+M.cylinder(.6,2.5,2.0,32).translate((39,12,5.9))+M.cylinder(.6,2.0,2.5,32).translate((39,12,6.3))
+coax_points=[]
+for a in np.linspace(-math.pi/2,-math.pi,13):coax_points.append((40.5+3*math.cos(a),3+3*math.sin(a),.7))
+for t in np.linspace(0,1,13)[1:]:
+    q=(1-t)**3*np.array([37.5,3,.7])+3*(1-t)**2*t*np.array([37.5,5,.7])+3*(1-t)*t*t*np.array([39,7,.7])+t**3*np.array([39,9,.7])
+    coax_points.append(tuple(q))
+for a in np.linspace(0,math.pi/2,13)[1:]:coax_points.append((39,9+3*math.sin(a),.7+3*(1-math.cos(a))))
+coax_points.append((39,12,11.5))
+coax=cable_sweep(coax_points,.8)
+mesh(coax).export(V/'coax-routing-fixture.stl')
 save('01_Shell',shell)
 save('02_USB_cap_flexures',cap)
 save('03_Electronics_carriage',car)
 save('04_Board_GPS_keeper',keeper)
+save('12_Battery_connector_guard',guard)
 # Conservative geometry from vendor STEP component bounding boxes. Header pins omitted.
 raw=json.loads((R/'board-components.json').read_text())
 bodies=[]
@@ -195,17 +252,23 @@ for name,m in [('shell',shell),('cap',cap),('carriage',car),('keeper',keeper)]:
 for n,a in [('shell',shell),('cap',cap),('carriage',car),('keeper',keeper)]:
     for k,b in [('shell',shell),('cap',cap),('carriage',car),('keeper',keeper)]:
         if n<k:clear(a,b,n+' vs '+k)
-clear(xcyl(3.19,46.5,3.0,0,.7),shell,'LoRa 6.4mm port open through nose')
-clear(sma,shell+car+gps,'LoRa wide base seated under GPS')
+clear(xcyl(3.19,52.5,3.0,0,.7),shell,'LoRa 6.4mm port open through nose')
+clear(sma,shell+car+gps+guard,'LoRa wide base seated under GPS')
+clear(guard,shell+car+gps,'battery guard seated and captured')
+clear(coax,shell+car+gps+guard+battery_void,'coax riser avoids cell and printed parts')
+assert (guard.translate((.5,0,0))^shell).volume()>.1
+assert (guard.translate((0,0,.5))^car).volume()>.1
+checks.append({'check':'guard blocked rearward by shell and upward by sled'})
+for dx in np.linspace(-75,0,76):clear(guard.translate((float(dx),0,0)),shell+car+sma,'guard slides below installed sled x='+str(dx))
 for dx in np.linspace(-90,0,181):clear(sma.translate((float(dx),0,0)),shell,f'LoRa base insertion x={dx:.1f}')
 # Screens match both axes with 0.5mm opening margin, not old guessed offset.
 clear(box(-12.89,-4.2,18.01,9.11,7.2,23),shell,'active screen unoccluded')
 # Cartridge slides from USB end; manually guide loose Wi-Fi antenna/coax clear of rails.
 assembly=car+keeper+board+gps+gps_plugs
 for dx in np.linspace(-90,0,181):
-    clear(assembly.translate((float(dx),0,0)),shell,f'cartridge insertion x={dx:.1f}')
+    clear(assembly.translate((float(dx),0,0)),shell+guard,f'cartridge insertion x={dx:.1f}')
     clear(assembly.translate((float(dx),0,0)),sma,f'cartridge clears mounted LoRa x={dx:.1f}')
-for dx in np.linspace(-75,0,76):clear(battery_void.translate((float(dx),0,0)),shell+car,f'battery insertion x={dx:.1f}')
+for dx in np.linspace(-75,0,76):clear(battery_void.translate((float(dx),0,0)),shell+car+guard+sma,f'battery insertion x={dx:.1f}')
 # Board loads from USB end; GPS is already installed, keeper added afterward.
 for dx in np.linspace(-60,0,121):clear(board.translate((float(dx),0,0)),car,f'board insertion x={dx:.1f}')
 for dx in np.linspace(-24,0,49):clear(gps.translate((float(dx),0,0)),car,f'GPS insertion x={dx:.1f}')
@@ -214,6 +277,11 @@ for dz in np.linspace(0,25,51):
 # Cap closing: integral stems clear switches during horizontal insertion.
 for dx in np.linspace(-12,0,25):
     clear(cap.translate((float(dx),0,0)),assembly,f'cap insertion x={dx:.1f}')
+# Cable routing and cap closure with the nominal paired-wire envelope in place.
+for sy in (-1,1):
+    w=wire if sy==1 else wire.mirror((0,1,0))
+    clear(w,shell+car+keeper+board,'power cable vs fixed components '+str(sy))
+    for dx in np.linspace(-12,0,49):clear(cap.translate((float(dx),0,0)),w,'cap clears power cable '+str(sy)+' x='+str(dx))
 # Screw heads and straight driver access while the carriage is out of the shell.
 for y in (-11.5,11.5):
     head=cyl(2.75,11.8,3.0,22.8,y)
@@ -246,7 +314,7 @@ for filename,expected in {
 dock=load(legacy/'03_Slide.stl') ^ box(-60,-40,-50,60,40,-10.5)
 dock+=rr(-43,-23.7,-14,52,23.7,-10.5,3)
 for y in (-12,12):dock+=rr(-37,y-3,-10.5,46,y+3,-7.7,1)
-dock+=rr(-43,-19,-14,-40,19,6,1)
+dock+=rr(-43,-19,-14,-40,19,-5.8,1)
 for sign in (-1,1):
     for x in (-28,35):
         rail=rr(x-6,21.9,-14,x+6,27.1,20.4,1.4)+rr(x-6,16.5,20.3,x+6,27.1,23.3,1.4)
@@ -264,9 +332,11 @@ keeper_mount=load(legacy/'04_Keeper.stl').translate((11,-1,0))
 save('07_Device_cradle',dock)
 # Existing keeper and pivot hardware are reused at the compact cradle location.
 closed=shell+cap
-assert np.allclose(mesh(closed).extents,[88,43,27.2],atol=.001)
-checks.append({'check':'compact case envelope','mm':[88,43,27.2]})
+assert np.allclose(mesh(closed).extents,[97,43,27.2],atol=.001)
+checks.append({'check':'compact case envelope','mm':[97,43,27.2]})
 clear(closed,dock,'closed device in new cradle')
+assert (closed.translate((-1,0,0))^dock).volume()>.1
+checks.append({'check':'lowered cradle front stop still arrests device'})
 for name in ['05_Jaw_upper','06_Jaw_lower','07_Windshield']:
     clear(load(legacy/(name+'.stl')),dock+closed,'preserved mount clearance '+name)
 clear(closed,keeper_mount,'closed device vs existing keeper')
@@ -296,7 +366,7 @@ save('11_LoRa_bulkhead_gauge',port_gauge)
 # No imported vendor CAD is redistributed. Colored review mesh is our envelope geometry.
 scene=tm.Scene()
 colors={'01_Shell':[40,54,65,255],'02_USB_cap_flexures':[238,174,43,255],
-'03_Electronics_carriage':[75,111,128,255],'04_Board_GPS_keeper':[224,144,38,255],
+'03_Electronics_carriage':[75,111,128,255],'04_Board_GPS_keeper':[224,144,38,255],'12_Battery_connector_guard':[192,127,57,255],
 'board':[35,120,78,255],'gps':[190,145,72,255],'battery':[80,137,190,255]}
 for n,m in {**parts,**hardware}.items():
     if n.startswith(('07','08','09','10','11')):continue
@@ -306,6 +376,7 @@ print_dir=R/'PRINT';print_dir.mkdir(exist_ok=True)
 for n,m in parts.items():
     t=mesh(m)
     if n in ('01_Shell','11_LoRa_bulkhead_gauge'):t.apply_transform(tm.transformations.rotation_matrix(math.pi/2,[0,1,0]))
+    elif n=='12_Battery_connector_guard':t.apply_transform(tm.transformations.rotation_matrix(-math.pi/2,[0,1,0]))
     elif n=='02_USB_cap_flexures':t.apply_transform(tm.transformations.rotation_matrix(math.pi,[1,0,0]))
     t.apply_translation((-float(t.bounds[:,0].mean()),-float(t.bounds[:,1].mean()),-float(t.bounds[0,2])))
     t.export(print_dir/(n+'.stl'))

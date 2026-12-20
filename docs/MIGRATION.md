@@ -179,3 +179,7 @@ The first V4 tray failed the owner's physical trial. It is withdrawn. See [the r
 ## Physical enclosure feedback: revision C
 
 The owner assembled revision B and confirmed board/GPS and button fit, but the SMA base failed to fit and the shell was too bulky. Revision C retains the battery/board datums with an 88 × 43 × 27.2 mm contoured body, a tighter screen aperture shifted +Y 1.5 mm (USB left), and an accessible 12.2 mm LoRa-base pocket below GPS. See [current assembly instructions](../hardware/v4/README.md). Use the complete revision-C shell/cap/sled/cradle set; the existing ball/jaws stay unchanged.
+
+## Revision C.1 battery wiring correction
+
+Physical feedback identified a battery/pigtail contact and an obstructing power-lead loop. Current files add a local cap pocket and rounded wire route, outward LoRa mounting offset, keyed battery guard and separate coax riser. Maximum case length is now 94 mm with local projections; width/height and the original battery bay remain. Follow the current assembly guide, and do not force the battery or use cap screws to compress a wire loop.

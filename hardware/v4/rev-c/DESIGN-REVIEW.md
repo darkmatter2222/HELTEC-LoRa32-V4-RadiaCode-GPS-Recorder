@@ -1,49 +1,45 @@
-# Revision C — compact shell and accessible LoRa bulkhead
+# Revision C.1 — battery-wire channel and connector isolation
 
-**Status:** digital geometry and assembly checks passed. This revision has not been physically printed. The owner assembled revision B and confirmed the sled, board/GPS fit and button positions work; the LoRa connector base did not fit, and the screen aperture had excess space below and beside the pixels. The owner rejected the bulky exterior.
+**Status:** nominal CAD checks passed; this correction is not physically printed here. The owner confirmed most revision-C parts fit, but the battery pressed on the pigtail and its sideways lead loop prevented the cap closing. The supplied photographs show the loop across the open USB end. They do not show the complete far-end contact or establish exact wire diameters; those remain physical checks.
 
-## What changed
+## What this correction changes
 
-| | Printed revision B | Compact revision C |
-|---|---:|---:|
-| Length | 91 mm | 88 mm |
-| Width | 45 mm | 43 mm |
-| Height | 31.5 mm | 27.2 mm |
-| Bounding-box volume | 129.0 cm³ | 102.9 cm³ (20.2% reduction) |
-| Shell + end-cap solid CAD volume | 46.57 cm³ | 27.90 cm³ (40.1% reduction) |
+- **Power lead:** a 5.0 mm rounded channel, open toward the inside of the cap, reserves a route across the battery end and up to BAT. The channel is mirrored to accept either side exit; the battery still connects only to the socket labeled BAT. Side reliefs in the shell admit the leads at the seam. A local rounded cap pocket extends 3 mm forward. The USB opening, screws and button mechanism remain clear of the modeled route.
+- **LoRa:** the local nose boss moves the connector mounting face outward by 6 mm. The base pocket stays 12.2 mm diameter; the 6.4 mm neck hole remains open through a 2 mm mounting face. The new nominal base location is X=40.5..52.5 with a longer 12 mm body envelope, instead of the old 7.5 mm envelope at 39..46.5. This does not assume that the owner's unmeasured connector exactly matches the fixture.
+- **Battery guard:** `12_Battery_connector_guard` closes the center passage that was left open to load the connector. Its rounded battery-facing surface is at X=34.5, preserving the entire 69 × 37 × 11 mm battery bay. Side keys seat against reinforced shell stops, and the sled above limits upward movement. The guard is removable through the empty battery bay; do not omit it or use the battery to drive it into place.
+- **Coax route:** a 4 mm chamfered riser in the sled, X=39, Y=12, lets the pigtail cable reach the electronics above the battery. It must not be folded underneath the pouch or trapped against the new guard. A final-position 1.6 mm coax envelope is checked around the guard and through this riser; its deformation during insertion is not simulated.
+- **Mount:** only the device cradle's front stop is lowered to clear the new cable pocket. A collision check verifies that it still stops forward device travel. The original windshield ball and jaws are unchanged.
 
-These are different quantities: the case is not 40% smaller externally. The CAD material volume does not predict slicer filament consumption. The outer cross-section now has rounded, sloped shoulders. The rear floor is 1.7 mm below the existing battery bay rather than 4.5 mm; the main roof is 1.5 mm above its cavity. End walls and internal supports remain locally thicker. The GPS stays beside the main board, with its ceramic facing out. A further large length reduction would require a different GPS/harness layout, rather than trimming this fitted arrangement.
+The main body remains **88 × 43 × 27.2 mm**. The 3 mm cable pocket and 6 mm connector projection make the maximum closed-case envelope **97 × 43 × 27.2 mm**, excluding the antenna. This is not an unchanged overall length. The original battery space, board/GPS positions, screen opening, buttons and loose Wi-Fi arrangement remain unchanged.
 
-## Preserve the physical fit evidence
+## Reprint and reuse
 
-- The complete **69 × 37 × 11 mm V2 battery void** is retained. This actual battery fitted V2 and the owner has now assembled revision B with it. Nothing here uses an assumed bare-cell dimension.
-- Board rails, board elevation, GPS orientation and button X/Y coordinates remain unchanged. The outer cap roof is 1.5 mm lower; shorter stems retain the same 0.30 mm switch gap and 0.60 mm travel stop. Spring webs stay 0.8 mm thick and 3.6 mm wide, with flared roots and 1.6 mm button faces.
-- The Wi-Fi antenna remains loose. There is no sleeve or antenna cradle.
-- The existing windshield ball and split jaws are unchanged byte-for-byte. Revision C has its own device cradle with corrected support height, side clearance and keeper location. The old revision-B cradle would leave excess clearance around the smaller shell.
+Reprint `01_Shell`, `02_USB_cap_flexures`, `03_Electronics_carriage` (new coax riser), and the new `12_Battery_connector_guard`. Reprint `07_Device_cradle` if using the car mount: the previous front stop obstructs the new cap pocket. Reuse `04_Board_GPS_keeper`, fasteners, ball, split jaws and cradle keeper. The small rail, insert and LoRa gauges are unchanged. Do not mix the new cap/guard with a shell lacking their reliefs and guide slots.
 
-## Screen correction from the printed unit
+The guard's print export puts its broad face on the bed. It is about 0.28 cm³ of solid CAD material. Deburr its contact face and keys; there must be no sharp print burr against the pouch. Do not shorten the battery bay or force a tight guard.
 
-The owner reported 3–4 mm blank below the pixels, the pixels flush at the top, and about 2 mm blank on either side, **with USB on the left**. The active-area datum is corrected toward +Y by 1.5 mm. The inner aperture is 22.8 × 11.8 mm, centered at X=-1.89, Y=+1.5; the outer chamfer is only 0.4 mm. Revision B's inner aperture was 25 × 14.4 mm with a much larger outer chamfer. The new border is based on approximate visual feedback, not a calibrated measurement of that unit; check that every active row/column is visible before accepting the print. The render uses the corrected active-area datum, not the stock bracket outline.
+## Assembly order
 
-## LoRa: fit the base and its insertion path
+1. Fit the LoRa connector into the empty shell through the USB end, then secure its external washer/nut. The wide base stays inside the offset nose pocket.
+2. Prepare the board/GPS sled using the existing sequence. Feed the coax's small connector through the new chamfered riser before connecting it to the board. Leave a relaxed service loop behind the guard location. The actual plug must pass without force; do not pull it through by its cable.
+3. Slide the populated sled into the shell, guiding the coax and loose Wi-Fi antenna. Check the coax comes up the riser and does not run through the battery compartment. Wire stiffness and service-loop length need a hand check.
+4. **Before the battery**, slide the keyed guard through the empty lower bay and seat it gently against its rear stops. The broad rounded face points toward the battery; side keys enter the shell guides. A blunt plastic tool can position it. Confirm it is seated; do not use the battery as an insertion tool.
+5. Slide in the battery without pressure on the connector. Its rear end stops against the guard and side pads. There must be no pouch bowing, indentation, or connector load. If there is resistance, remove it and inspect rather than tightening the cap to force a fit.
+6. Connect BAT. Lay the red/black leads together across the inside of the cap in the rounded channel, then around the curved return to the plug. The alternate channel accommodates the other lead-exit orientation; do not switch battery sockets. Keep the leads below the USB opening and out of screw bores, buttons and the closing seam. Leave excess length relaxed within the pocket rather than making a sharp fold.
+7. Bring the cap to the shell by hand and inspect that it meets without pinching insulation. Only then tighten the existing cap screws gently. If the wires lift the cap, stop and reroute; the screws are not a clamp for excess cable.
+8. Confirm both buttons return, USB seats and the active screen is visible. Use the corrected device cradle if mounting in the car.
 
-The old 8 mm internal reservation was too narrow for the owner's connector base. The port moves to the **center of the GPS-end face, below the GPS**, with axis Y=0, Z=0.7. The threaded shank passes through a 6.4 mm hole and a 2 mm face wall. Behind it is a **12.2 mm-diameter, 10.5 mm-long base pocket**. A reinforced bridge on the sled clears this pocket and supports the GPS above it. No ceramic or PCB surface bears on the connector.
+Service reverses this sequence: disconnect BAT and remove the battery before withdrawing the guard or sled. Support the coax rather than pulling on it.
 
-The battery rear stop is split into broad left/right pads. Their center gap lets the connector enter through the open USB end before the battery or sled is installed. The battery channel remains full-size and the pads still stop the pack on either side; the pouch is not clamped. The nominal insertion fixture is an 11.6 mm-diameter × 7.5 mm-long base with a 6.1 mm-diameter threaded neck. The generator checks both its full sampled insertion path and the populated sled passing over it afterward. This fixture is an explicit clearance target, **not a measured specification of the owner's pigtail**.
+## Validation boundaries
 
-Print `11_LoRa_bulkhead_gauge.stl` first. It duplicates the 12.2 mm base bore, 6.4 mm neck hole and 2 mm mounting face. Try the actual connector with its nut and washer; the base must seat without force and enough thread must remain for secure engagement. The gauge does not prove cable-bend clearance inside the full case. Do not enlarge the small threaded hole merely to force the wide base through it.
+The power-wire test uses a **4.0 mm circular bundle envelope** inside a **5.0 mm channel**, with nominal centerline bends of 3 mm or larger. Those are design allowances, not measurements or a supplier-approved minimum bend radius for the owner's cable. The previous cap intersects this newly modeled route; the corrected cap is checked at 49 closing positions for each exit orientation. This specifically addresses the omission in the earlier tests, which modeled the plug but not the cable loop.
 
-## Assembly and service order
+The generator passes **1227 nominal checks**, including the complete battery void, connector insertion, guard insertion beneath the installed sled, guard retention by its stops and sled, final coax routing, cap closure over the wire envelope, screw and component clearance, and the corrected cradle. The board/GPS keeper and frozen ball/jaw meshes remain unchanged. A rigid fixture does not establish physical fit, flexible-wire behavior, printer tolerances, battery safety under pressure, fatigue, temperature suitability, or RF behavior. No firmware changes are included.
 
-1. Check the bulkhead gauge and existing rail gauges before a full print. Install heat-set inserts with all electronics removed.
-2. With the shell empty and cap removed, feed the SMA connector in through the USB opening. Slide its base along the center passage, seat its threaded neck through the GPS-end hole, and install the exterior washer/nut. The wide base stays inside. Leave the coax accessible at the USB opening.
-3. Outside the shell, load GPS into its existing guides, then slide the main board in from the USB end. Connect the GPS harness and fit the two-screw keeper. The ceramic remains up; do not fold it against the MCU.
-4. Connect the LoRa coax to the board with the sled outside. Guide the populated sled in over the connector pocket; keep the service loop and loose Wi-Fi antenna clear of rails, switches, the GPS ceramic and end stops. Actual cable stiffness, loop shape and reach require a hand assembly check.
-5. Slide the battery into the separate lower bay, route the sideways leads through the front gallery and connect BAT. Do not bow or compress the pouch.
-6. Install the new shorter cap. The existing M3 × 10 cap screws fit the modeled bores; M3 × 8 also clears them. Check both buttons return freely, the USB plug seats and the complete active display is visible.
-7. Use the revision-C device cradle and reuse the original ball, jaws and keeper hardware. To service, remove cap and battery before withdrawing the sled, supporting the coax so it is never used as a pull handle. Remove the LoRa nut only when the shell is accessible and empty enough to withdraw the connector.
+The routing renders show nominal clearance envelopes: the red shape is not a replacement cable or another printed part. Personal photos are not redistributed.
 
-## Evidence and limitations
+## Primary geometry references
 
 Primary references:
 
@@ -51,8 +47,3 @@ Primary references:
 - [Heltec V4 STEP directory](https://resource.heltec.cn/download/WiFi_LoRa_32_V4/3D/), file `HTIT-WB32LAF_V4.3.1(1).step`: actual switch/connector/PCB datums. Omits stock screen protector; includes separately supplied pin headers, which are absent in the owner's photos and excluded here. `board-components.json` records conservative component bounds, not a generic rectangular placeholder board.
 - [Heltec GPS model](https://resource.heltec.cn/download/L76K/3D/GPS-Module1.STEP): carrier 18.30 × 15.90 × 1.60; ceramic 15 × 15 × 2; assembled model thickness 7.20. The 10.1 × 9.7 dimensions on the sales page describe the receiver itself, not the whole carrier.
 - [Meshnology battery](https://meshnology.com/products/3-7v-3000mah-rechargeable-battery-for-arduino-esp32): identity/capacity reference; physical fit is grounded in the owner's V2 trial, not an assumed model-code size.
-
-
-The original V2 shell/lid meshes supply the battery-channel datum; Heltec STEP/drawing data supply component envelopes. The new screen offset comes from the owner's physical report and supersedes the previous assumed active-area center.
-
-The generator records **1045 nominal checks**: watertight connected parts, component/plug/screw clearances, the complete V2 battery void, sampled GPS/board/sled/battery/cap paths, wide LoRa-base insertion, sled clearance over the mounted connector, and mount-keeper movement. It also verifies the frozen ball/jaw hashes and the new case envelope. Sampling is not a continuous collision proof; it does not predict flexible-wire motion, printed strength, vibration, RF performance, or PLA heat/fatigue behavior. All eight offline viewer stages and their travel sliders were exercised in headless Chromium without JavaScript errors. No firmware changes are included.

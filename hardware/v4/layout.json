@@ -1,5 +1,5 @@
 {
-  "revision": "C",
+  "revision": "C.1",
   "status": "CAD assembly reviewed; physical print qualification pending",
   "body_mm": [
     88,
@@ -40,8 +40,10 @@
     "center_y_mm": 0,
     "center_z_mm": 0.7,
     "base_pocket_diameter_mm": 12.2,
-    "base_pocket_depth_mm": 10.5,
-    "insertion": "from USB end before sled/battery"
+    "base_pocket_depth_mm": 16.3,
+    "insertion": "connector first; sled with coax riser next; keyed guard then battery",
+    "mounting_face_outward_shift_mm": 6,
+    "nominal_test_base_length_mm": 12
   },
   "button_web_width_mm": 3.6,
   "button_root_width_mm": 4.8,
@@ -55,5 +57,20 @@
     1.5
   ],
   "screen_offset_evidence": "Owner physical report: USB left, excess border below pixels; approximate correction needs print check",
-  "baseline_fit_evidence": "Owner assembled B; board/GPS sled and buttons fit, LoRa base did not fit; shell rejected as bulky"
+  "baseline_fit_evidence": "Owner assembled B; board/GPS sled and buttons fit, LoRa base did not fit; shell rejected as bulky",
+  "maximum_case_envelope_mm": [
+    97,
+    43,
+    27.2
+  ],
+  "battery_guard": "12_Battery_connector_guard",
+  "power_channel_diameter_mm": 5,
+  "power_bundle_test_diameter_mm": 4,
+  "coax_riser_xy_mm": [
+    39,
+    12
+  ],
+  "coax_riser_bore_mm": 4,
+  "cap_projection_mm": 3,
+  "lora_projection_mm": 6
 }

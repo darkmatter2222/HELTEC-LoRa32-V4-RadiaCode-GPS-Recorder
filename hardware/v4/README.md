@@ -1,12 +1,12 @@
-# V4 enclosure — compact revision C
+# V4 enclosure — revision C.1 — battery-wire clearance
 
-The original top-loading tray was rejected after the owner's physical trial. Its downloadable parts have been removed. Revision C retains the V2's side-loading approach with actual board-edge guides, a separate GPS pocket, a captured battery channel, and integral flexure buttons.
+The original top-loading tray was rejected after the owner's physical trial. Its downloadable parts have been removed. Revision C.1 retains the V2's side-loading approach with actual board-edge guides, a separate GPS pocket, a captured battery channel, and integral flexure buttons.
 
-**88 × 43 × 27.2 mm body**, down from revision B's 91 × 45 × 31.5 mm: 20.2% less bounding-box volume. Rounded sloping shoulders, a thinner rear floor and a lower roof replace the slab-sided profile. The proven battery channel and board/GPS layout remain. The LoRa connector now loads through the USB opening into a larger pocket below GPS. The existing ball and jaws are unchanged; use the matching revision-C device cradle.
+**88 × 43 × 27.2 mm main body; 97 × 43 × 27.2 mm maximum envelope.** A local 3 mm cap pocket routes the battery lead, and a local 6 mm nose stand-off moves the LoRa base away from the battery. A keyed guard closes the battery-stop gap after connector installation. The battery bay, board/GPS positions, screen and buttons retain their revision-C datums.
 
-![Same-scale comparison of printed revision B and compact revision C](rev-c/review/comparison.png)
+![Same-scale comparison of printed revision B and revision C.1 — battery-wire clearance](rev-c/review/comparison.png)
 
-![Revision C assembled](rev-c/review/closed.png)
+![Revision C.1 assembled](rev-c/review/closed.png)
 ![Guided board/GPS carriage and reinforced integral-button end cap](rev-c/review/carriage.png)
 
 ## Start here
@@ -24,11 +24,12 @@ The original top-loading tray was rejected after the owner's physical trial. Its
 | Part | Purpose / print orientation |
 |---|---|
 | `01_Shell` | Side-loading shell with continuous battery channel and cartridge runners; GPS nose on the bed |
-| `02_USB_cap_flexures` | Two integral button flexures, travel stops, wire gallery and end capture; button face on the bed |
-| `03_Electronics_carriage` | Main-board and GPS guides, keeper seats and bridge over the LoRa base; floor on bed |
+| `02_USB_cap_flexures` | Two integral button flexures, travel stops, rounded power-wire channel and local pocket; button face on the bed |
+| `03_Electronics_carriage` | Main-board/GPS guides, keeper seats, bridge over LoRa and chamfered coax riser; floor on bed |
 | `04_Board_GPS_keeper` | Captures exposed PCB ends without touching GPS ceramic; feet on bed, support the raised crossbar |
 | `07_Device_cradle` | Replaces the device cradle only; retains original ball socket interface, jaws and keeper |
 | `08_Rail_channel_020/030/040`, `09_Carriage_runner_gauge` | Real carriage profile with 0.20/0.30/0.40 mm clearance choices; establish printer fit before full-size parts |
+| `12_Battery_connector_guard` | Keyed barrier between battery and pigtail; broad flat face on bed; fit before battery |
 | `11_LoRa_bulkhead_gauge` | **Print first:** 12.2 mm connector-base bore, 6.4 mm neck and 2 mm face; GPS-end face on bed |
 | `10_M3_insert_coupon` | 4.0/4.2/4.4 mm pilots left-to-right; choose to match the actual insert brand |
 
@@ -36,7 +37,10 @@ Begin with 0.20 mm layers, a 0.4 mm nozzle, four walls, and at least five top/bo
 
 Chamfer/deburr insertion edges gently. If the 0.30 gauge binds, correct printer flow/elephant-foot compensation or adjust the generator clearances; do not force the electronics. If it is loose, select the smaller clearance and verify on the coupon. Small captured pads on the USB-cap stop lands remove residual axial play without loading the screen or antenna; fit them to the actual printed clearance, not by crushing the battery.
 
-The owner confirmed the revision-B board/GPS fit and button locations. Revision C keeps those datums but changes the shell, cap height, sled underside near LoRa and device cradle; print these as a matched set. [Revision B](rev-b/DESIGN-REVIEW.md) is retained only as the physical comparison baseline.
+**Reprint:** shell, cap, electronics carriage (coax riser), new battery guard, and device cradle if using the car mount. **Reuse:** board/GPS keeper, fasteners, windshield ball, jaws and cradle keeper. Revision C.1 is a targeted correction to the owner's mostly fitting print; the previous cap has no validated cable route. See the [assembly order](rev-c/DESIGN-REVIEW.md#assembly-order).
+
+![Power-wire channel; red is the nominal paired-wire clearance envelope](rev-c/review/power-routing.png)
+![Guard and separate coax route below GPS](rev-c/review/battery-guard.png)
 
 The Wi-Fi antenna stays **loose in the side space**; there is no antenna sleeve or supporting shelf. Guide the antenna and coax by hand during assembly so they do not enter the slide rails, button mechanism, GPS patch area, or cap seam.
 
@@ -52,7 +56,7 @@ The buttons retain 0.8 mm spring webs for compliance, widened from 2.4 to **3.6 
 | PCB/GPS keeper | Two M3 × 5 socket-head screws; two of the same M3 inserts; **do not substitute longer screws above the battery** |
 | Device cradle | Original four M4 × 16 socket heads, washers and M4 L6 D6 inserts; original upper/lower jaws and windshield ball |
 | Cradle keeper | Reuse the original keeper and its M3 pivot hardware, following the [Rev02 instructions](../legacy-mount-rev02/README.md) |
-| Optional LoRa | Existing SMA pigtail/nut/washer after checking `11_LoRa_bulkhead_gauge`; open 6.4 mm through-hole, no drilling required, 12.2 mm base pocket × 10.5 mm depth, below GPS; install connector before sled and battery |
+| Optional LoRa | Existing SMA pigtail/nut/washer after checking `11_LoRa_bulkhead_gauge`; open 6.4 mm through-hole, no drilling required, 12.2 mm base pocket, mounting face offset 6 mm outward; install connector before sled, then fit the guard before battery |
 
 Install all inserts before loading electronics. Confirm the actual screw/insert lengths before tightening. The existing V2 clamp hardware remains unchanged. Do not use the old V2 cradle print plate for the larger V4 case.
 
