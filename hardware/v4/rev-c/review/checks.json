@@ -1,0 +1,4189 @@
+{
+  "status": "NOMINAL GEOMETRY ONLY; physical fit and flexible cables not qualified",
+  "checks": [
+    {
+      "check": "shell vs mated plug reservations",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap vs mated plug reservations",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "carriage vs mated plug reservations",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper vs mated plug reservations",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "01_Shell leaves full V2 battery bay",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "02_USB_cap_flexures leaves full V2 battery bay",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "03_Electronics_carriage leaves full V2 battery bay",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "04_Board_GPS_keeper leaves full V2 battery bay",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "shell vs board/bracket envelope",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "shell vs GPS model",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap vs board/bracket envelope",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap vs GPS model",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "carriage vs board/bracket envelope",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "carriage vs GPS model",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper vs board/bracket envelope",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper vs GPS model",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap vs shell",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap vs carriage",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap vs keeper",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "carriage vs shell",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "carriage vs keeper",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper vs shell",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa 6.4mm port open through nose",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa wide base seated under GPS",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-90.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-89.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-89.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-88.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-88.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-87.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-87.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-86.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-86.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-85.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-85.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-84.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-84.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-83.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-83.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-82.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-82.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-81.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-81.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-80.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-80.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-79.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-79.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-78.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-78.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-77.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-77.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-76.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-76.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-75.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-75.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-74.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-74.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-73.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-73.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-72.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-72.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-71.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-71.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-70.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-70.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-69.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-69.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-68.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-68.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-67.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-67.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-66.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-66.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-65.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-65.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-64.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-64.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-63.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-63.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-62.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-62.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-61.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-61.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-60.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-60.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-59.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-59.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-58.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-58.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-57.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-57.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-56.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-56.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-55.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-55.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-54.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-54.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-53.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-53.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-52.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-52.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-51.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-51.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-50.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-50.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-49.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-49.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-48.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-48.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-47.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-47.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-46.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-46.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-45.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-45.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-44.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-44.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-43.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-43.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-42.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-42.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-41.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-41.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-40.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-40.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-39.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-39.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-38.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-38.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-37.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-37.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-36.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-36.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-35.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-35.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-34.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-34.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-33.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-33.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-32.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-32.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-31.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-31.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-30.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-30.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-29.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-29.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-28.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-28.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-27.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-27.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-26.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-26.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-25.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-25.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-24.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-24.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-23.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-23.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-22.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-22.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-21.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-21.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-20.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-20.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-19.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-19.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-18.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-18.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-17.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-17.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-16.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-16.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-15.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-15.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-14.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-14.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-13.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-13.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-12.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-12.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-11.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-11.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-10.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-10.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-9.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-9.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-8.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-8.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-7.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-7.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-6.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-6.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-5.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-5.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-4.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-4.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-3.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-3.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-2.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-2.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-1.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-1.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=-0.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "LoRa base insertion x=0.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "active screen unoccluded",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-90.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-90.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-89.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-89.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-89.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-89.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-88.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-88.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-88.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-88.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-87.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-87.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-87.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-87.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-86.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-86.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-86.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-86.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-85.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-85.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-85.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-85.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-84.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-84.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-84.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-84.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-83.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-83.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-83.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-83.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-82.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-82.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-82.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-82.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-81.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-81.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-81.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-81.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-80.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-80.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-80.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-80.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-79.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-79.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-79.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-79.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-78.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-78.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-78.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-78.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-77.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-77.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-77.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-77.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-76.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-76.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-76.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-76.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-75.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-75.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-75.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-75.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-74.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-74.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-74.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-74.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-73.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-73.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-73.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-73.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-72.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-72.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-72.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-72.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-71.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-71.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-71.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-71.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-70.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-70.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-70.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-70.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-69.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-69.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-69.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-69.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-68.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-68.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-68.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-68.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-67.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-67.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-67.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-67.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-66.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-66.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-66.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-66.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-65.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-65.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-65.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-65.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-64.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-64.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-64.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-64.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-63.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-63.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-63.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-63.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-62.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-62.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-62.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-62.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-61.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-61.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-61.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-61.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-60.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-60.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-60.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-60.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-59.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-59.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-59.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-59.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-58.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-58.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-58.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-58.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-57.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-57.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-57.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-57.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-56.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-56.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-56.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-56.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-55.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-55.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-55.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-55.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-54.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-54.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-54.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-54.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-53.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-53.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-53.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-53.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-52.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-52.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-52.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-52.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-51.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-51.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-51.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-51.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-50.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-50.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-50.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-50.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-49.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-49.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-49.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-49.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-48.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-48.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-48.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-48.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-47.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-47.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-47.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-47.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-46.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-46.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-46.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-46.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-45.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-45.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-45.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-45.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-44.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-44.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-44.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-44.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-43.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-43.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-43.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-43.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-42.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-42.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-42.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-42.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-41.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-41.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-41.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-41.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-40.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-40.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-40.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-40.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-39.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-39.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-39.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-39.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-38.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-38.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-38.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-38.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-37.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-37.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-37.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-37.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-36.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-36.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-36.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-36.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-35.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-35.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-35.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-35.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-34.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-34.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-34.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-34.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-33.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-33.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-33.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-33.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-32.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-32.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-32.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-32.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-31.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-31.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-31.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-31.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-30.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-30.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-30.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-30.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-29.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-29.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-29.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-29.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-28.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-28.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-28.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-28.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-27.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-27.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-27.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-27.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-26.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-26.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-26.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-26.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-25.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-25.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-25.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-25.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-24.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-24.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-24.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-24.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-23.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-23.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-23.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-23.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-22.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-22.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-22.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-22.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-21.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-21.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-21.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-21.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-20.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-20.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-20.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-20.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-19.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-19.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-19.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-19.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-18.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-18.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-18.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-18.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-17.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-17.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-17.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-17.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-16.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-16.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-16.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-16.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-15.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-15.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-15.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-15.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-14.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-14.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-14.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-14.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-13.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-13.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-13.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-13.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-12.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-12.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-12.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-12.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-11.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-11.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-11.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-11.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-10.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-10.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-10.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-10.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-9.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-9.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-9.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-9.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-8.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-8.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-8.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-8.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-7.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-7.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-7.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-7.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-6.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-6.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-6.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-6.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-5.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-5.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-5.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-5.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-4.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-4.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-4.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-4.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-3.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-3.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-3.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-3.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-2.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-2.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-2.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-2.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-1.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-1.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-1.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-1.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=-0.5",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=-0.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cartridge insertion x=0.0",
+      "overlap_mm3": -0.0
+    },
+    {
+      "check": "cartridge clears mounted LoRa x=0.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-75.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-74.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-73.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-72.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-71.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-70.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-69.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-68.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-67.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-66.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-65.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-64.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-63.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-62.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-61.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-60.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-59.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-58.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-57.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-56.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-55.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-54.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-53.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-52.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-51.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-50.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-49.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-48.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-47.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-46.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-45.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-44.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-43.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-42.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-41.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-40.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-39.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-38.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-37.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-36.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-35.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-34.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-33.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-32.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-31.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-30.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-29.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-28.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-27.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-26.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-25.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-24.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-23.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-22.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-21.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-20.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-19.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-18.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-17.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-16.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-15.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-14.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-13.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-12.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-11.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-10.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-9.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-8.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-7.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-6.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-5.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-4.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-3.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-2.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=-1.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "battery insertion x=0.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-60.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-59.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-59.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-58.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-58.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-57.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-57.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-56.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-56.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-55.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-55.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-54.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-54.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-53.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-53.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-52.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-52.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-51.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-51.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-50.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-50.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-49.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-49.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-48.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-48.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-47.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-47.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-46.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-46.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-45.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-45.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-44.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-44.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-43.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-43.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-42.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-42.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-41.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-41.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-40.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-40.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-39.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-39.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-38.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-38.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-37.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-37.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-36.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-36.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-35.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-35.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-34.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-34.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-33.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-33.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-32.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-32.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-31.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-31.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-30.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-30.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-29.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-29.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-28.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-28.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-27.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-27.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-26.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-26.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-25.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-25.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-24.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-24.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-23.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-23.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-22.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-22.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-21.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-21.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-20.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-20.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-19.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-19.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-18.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-18.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-17.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-17.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-16.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-16.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-15.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-15.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-14.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-14.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-13.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-13.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-12.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-12.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-11.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-11.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-10.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-10.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-9.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-9.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-8.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-8.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-7.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-7.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-6.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-6.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-5.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-5.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-4.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-4.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-3.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-3.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-2.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-2.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-1.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-1.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=-0.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "board insertion x=0.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-24.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-23.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-23.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-22.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-22.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-21.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-21.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-20.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-20.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-19.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-19.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-18.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-18.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-17.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-17.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-16.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-16.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-15.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-15.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-14.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-14.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-13.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-13.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-12.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-12.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-11.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-11.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-10.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-10.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-9.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-9.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-8.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-8.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-7.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-7.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-6.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-6.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-5.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-5.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-4.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-4.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-3.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-3.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-2.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-2.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-1.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-1.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=-0.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "GPS insertion x=0.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=0.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=0.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=1.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=1.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=2.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=2.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=3.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=3.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=4.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=4.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=5.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=5.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=6.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=6.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=7.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=7.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=8.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=8.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=9.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=9.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=10.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=10.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=11.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=11.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=12.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=12.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=13.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=13.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=14.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=14.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=15.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=15.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=16.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=16.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=17.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=17.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=18.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=18.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=19.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=19.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=20.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=20.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=21.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=21.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=22.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=22.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=23.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=23.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=24.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=24.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper lowering z=25.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-12.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-11.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-11.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-10.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-10.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-9.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-9.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-8.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-8.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-7.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-7.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-6.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-6.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-5.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-5.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-4.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-4.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-3.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-3.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-2.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-2.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-1.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-1.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=-0.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap insertion x=0.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper screw head -11.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper driver access -11.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper screw head 11.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "keeper driver access 11.5",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap M3x8 screw -17.8",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap M3x10 screw -17.8",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap M3x8 screw 17.8",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "cap M3x10 screw 17.8",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "button rest gap",
+      "mm": 0.3
+    },
+    {
+      "check": "button overtravel stop",
+      "mm": 0.6
+    },
+    {
+      "check": "ceramic clear of front/rear retention tabs",
+      "minimum_x_gap_mm": 0.45
+    },
+    {
+      "check": "compact case envelope",
+      "mm": [
+        88,
+        43,
+        27.2
+      ]
+    },
+    {
+      "check": "closed device in new cradle",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "preserved mount clearance 05_Jaw_upper",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "preserved mount clearance 06_Jaw_lower",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "preserved mount clearance 07_Windshield",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "closed device vs existing keeper",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 3",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 6",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 9",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 12",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 15",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 18",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 21",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 24",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 27",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 30",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 33",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 36",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 39",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 42",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 45",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 48",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 51",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 54",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 57",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 60",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 63",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 66",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 69",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 72",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 75",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 78",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 81",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 84",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 87",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "mount keeper rotation 90",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=0.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=1.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=2.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=3.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=4.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=5.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=6.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=7.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=8.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=9.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=10.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=11.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=12.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=13.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=14.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=15.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=16.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=17.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=18.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=19.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=20.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=21.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=22.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=23.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=24.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=25.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=26.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=27.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=28.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=29.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=30.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=31.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=32.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=33.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=34.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=35.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=36.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=37.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=38.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=39.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=40.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=41.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=42.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=43.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=44.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=45.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=46.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=47.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=48.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=49.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=50.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=51.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=52.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=53.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=54.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=55.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=56.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=57.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=58.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=59.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=60.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=61.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=62.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=63.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=64.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=65.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=66.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=67.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=68.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=69.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=70.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=71.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=72.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=73.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=74.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=75.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=76.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=77.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=78.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=79.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=80.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=81.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=82.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=83.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=84.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=85.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=86.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=87.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=88.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=89.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=90.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=91.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=92.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=93.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=94.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=95.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=96.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=97.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=98.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=99.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=100.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=101.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=102.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=103.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=104.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "device insertion x=105.0",
+      "overlap_mm3": 0.0
+    },
+    {
+      "check": "compact cradle bottom support clearance",
+      "mm": 0.5
+    }
+  ]
+}
