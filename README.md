@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/hero.png" alt="Heltec V4 RadiaCode GPS Recorder — compact enclosure CAD render" width="100%">
+  <img src="images/assembled-build.webp" alt="Four photos of the assembled Heltec V4 recorder with external antenna beside a yellow RadiaCode" width="100%">
 </p>
 
 <p align="center">
@@ -15,7 +15,8 @@
 A compact, battery-powered recorder for **RadiaCode measurements and GPS tracks**. Capture over BLE, keep recordings locally, and upload them when Wi-Fi is available. Review the resulting sessions in the included map viewer. The V4 port adds a monochrome OLED, more flash, PSRAM, and an experimental native Tailscale-compatible upload path while retaining the existing windshield ball mount.
 
 <p align="center">
-  <a href="#see-the-build">Renders</a> ·
+  <a href="#real-build-and-oled-screens">Photos</a> ·
+  <a href="#see-the-rebuilt-enclosure">Renders</a> ·
   <a href="#the-viewer">Viewer</a> ·
   <a href="#connections-and-antennas">Wiring</a> ·
   <a href="#build-the-firmware">Build</a> ·
@@ -24,7 +25,17 @@ A compact, battery-powered recorder for **RadiaCode measurements and GPS tracks*
 </p>
 
 > [!IMPORTANT]
-> **Pre-release firmware and enclosure fit prototype.** Local firmware builds and simulated checks pass. Physical board operation, live tailnet uploads, antenna reception and printed fit still require qualification. The renders show the rebuilt rail enclosure with documented electronics envelopes; the battery channel matches the owner-tested V2 geometry.
+> **Pre-release firmware and enclosure fit prototype.** Local firmware builds and simulated checks pass. The owner-supplied photos below show the powered printed build and its OLED pages. Live tailnet uploads, antenna performance, durability and final fit still require qualification. The renders show the rebuilt rail enclosure with documented electronics envelopes; the battery channel matches the owner-tested V2 geometry.
+
+## Real build and OLED screens
+
+The assembled recorder is pictured above beside a RadiaCode, with the external antenna fitted. These are photos of the physical printed build.
+
+[![Six OLED views: live dose rate and counts, BLE device selection, accumulated dose, storage and upload status, GPS status, and another live reading](images/oled-gallery.webp)](images/oled-gallery.webp)
+
+**OLED gallery, left to right:** top row — live readings, BLE device selection, accumulated dose; bottom row — storage/upload status, GPS fix details, live readings. The upload page displays “Upload verified”; the photo alone does not identify which network transport was used.
+
+[Open the assembled-build gallery](images/assembled-build.webp) · [Browse all ten individual photos](images/README.md)
 
 ## What this project does
 
