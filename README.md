@@ -24,7 +24,7 @@ A compact, battery-powered recorder for **RadiaCode measurements and GPS tracks*
 </p>
 
 > [!IMPORTANT]
-> **Pre-release firmware and enclosure fit prototype.** Local firmware builds and simulated checks pass. Physical board operation, live tailnet uploads, antenna reception and printed fit still require qualification. The renders show the rebuilt rail enclosure with documented electronics envelopes; the battery channel matches the owner-tested V2 geometry.
+> **Pre-release firmware and enclosure fit prototype.** Local firmware builds and simulated checks pass. One V4.3 R2 booted and reached the ingest health endpoint over home Wi-Fi and a phone hotspot. Live file delivery, sustained operation, antenna reception and printed fit still require qualification. The renders show the rebuilt rail enclosure with documented electronics envelopes; the battery channel matches the owner-tested V2 geometry.
 
 ## What this project does
 
@@ -36,7 +36,7 @@ A compact, battery-powered recorder for **RadiaCode measurements and GPS tracks*
 | **Use the larger V4 memory** | Dedicated 16 MiB flash / 2 MiB PSRAM target; startup checks the detected configuration. |
 | **Explore recorded sessions** | Map tracks, dose-rate colors, time controls, and session statistics in the included React viewer. |
 | **Keep the installed mount** | Original Rev02 windshield ball and clamp jaws are preserved byte-for-byte. |
-| **Try native tailnet uploads** | Opt-in MicroLink transport to one configured tailnet peer; on-device qualification is pending. |
+| **Try native tailnet uploads** | Opt-in MicroLink transport to one configured tailnet peer; both Wi-Fi profiles passed a live health check. |
 
 ## See the rebuilt enclosure
 
@@ -121,12 +121,16 @@ The electrical reference is [the V4 configuration](src/config.h), with schematic
 
 ### OLED controls
 
+![Simulated V4 dashboard with no GPS fix on the left and nine satellites on the right](docs/assets/v4-dashboard.png)
+
+*Enlarged 128 × 64 previews with synthetic readings.* The top number is dose rate in µSv/h. The lower number is counts per second. Both stay visible during GPS acquisition. Dashes indicate unavailable readings. [Display behavior and bench results](docs/V4-BRINGUP.md).
+
 | Page | Shows | Hold USER |
 |---|---|---|
-| Stats | Dose rate, CPS, BLE, GPS fix/satellites, recorded samples | Open detector picker |
+| Stats | Dose rate, CPS, BLE, GPS status, battery, recording indicator | Open detector picker |
 | GPS | Fix, satellites, coordinates, speed, HDOP | Advance to next page |
 | Storage | Used space, upload queue, sent count, latest result | Request synchronization |
-| Dose | Cumulative dose | Reset accumulated trip dose |
+| Dose | Cumulative dose and live rate | Reset accumulated trip dose |
 | Devices | Detected devices and Cancel | Select highlighted entry |
 
 A short USER press advances pages or moves the picker selection. RESET restarts the board. [OLED implementation](src/ui_oled.cpp).
@@ -189,9 +193,9 @@ The extra memory makes a native integration worth testing. This project uses **[
 | Upload transport | HTTP inside the component's encrypted tunnel; no second TLS layer |
 | Tunnel failure | Keep files queued; no public-endpoint fallback |
 | Direct mode | Existing LAN and certificate-verified HTTPS profiles remain available with tailnet disabled |
-| Still to qualify | Registration, direct/DERP delivery, hotspot handover, identity expiry, and R2 memory under combined load |
+| Still to qualify | Identity reprovisioning, direct/DERP file delivery, hotspot handover, identity expiry, and R2 memory under combined load |
 
-Follow [the tailnet setup guide](docs/TAILNET.md) for provisioning, endpoint configuration, and limits. A successful build is not evidence of live tailnet delivery.
+Use [the tailnet setup guide](docs/TAILNET.md) to provision the board and check the server. At 115200 baud, send `TAILTEST` for normal Wi-Fi selection or `TAILTEST2` for the phone hotspot only. Look for `health HTTP 200`.
 
 ## Validation and next milestones
 
@@ -205,9 +209,10 @@ Follow [the tailnet setup guide](docs/TAILNET.md) for provisioning, endpoint con
 | Qualification helpers | 14 tests pass |
 | Viewer trace checks | Success, failure, and privacy checks pass |
 | CAD validation | Closed meshes, provisional clearances, and frozen mount hashes pass |
-| Real board / real tailnet / printed fit | **Pending** |
+| [R2 bench test](docs/V4-BRINGUP.md) | Boot, persistent LittleFS and HTTP 200 over both Wi-Fi profiles verified |
+| Still pending | Live file receipts, sustained field use and printed fit |
 
-The workflow badge above reflects current remote CI; this table records the local validation run. Next milestones are measured component fit, board bring-up, verified multi-chunk tailnet delivery, and an installed-car endurance test.
+The workflow badge above reflects current remote CI; this table records the local validation run. Next milestones are measured component fit, verified multi-chunk tailnet delivery, and an installed-car endurance test.
 
 <details>
 <summary><strong>Run the checks locally</strong></summary>

@@ -21,6 +21,37 @@ uint32_t allowedPeer{};
 String endpoint;
 }
 bool enabled(){return TRACKER_TAILNET_ENABLED!=0;}
+void probe(){
+    const int count=microlink_get_peer_count(link);
+    Serial.printf("[PROBE] peers=%d\n",count);
+    for(int i=0;i<count;++i){
+        microlink_peer_info_t peer{};
+        if(microlink_get_peer_info(link,i,&peer)!=ESP_OK || peer.vpn_ip!=allowedPeer) continue;
+        Serial.printf("[PROBE] target present online=%d direct=%d\n",peer.online,peer.direct_path);
+        Client client;
+        bool ok=client.connect(TRACKER_TAILNET_PEER,TRACKER_TAILNET_PORT,5000);
+        if(ok){
+            client.printf("GET /health HTTP/1.1\r\nHost: %s:%u\r\nConnection: close\r\n\r\n",
+                          TRACKER_TAILNET_PEER,unsigned(TRACKER_TAILNET_PORT));
+            uint32_t start=millis();
+            char status[32]{};
+            size_t used=0;
+            while(used<sizeof(status)-1 && millis()-start<5000){
+                int c=client.read();
+                if(c<0){vTaskDelay(1);continue;}
+                if(c=='\r' || c=='\n')break;
+                status[used++]=char(c);
+            }
+            int code=0;
+            sscanf(status,"HTTP/%*d.%*d %d",&code);
+            Serial.printf("[PROBE] health HTTP %d\n",code);
+        }
+        client.stop();
+        Serial.println(ok ? "[PROBE] TCP connected" : "[PROBE] TCP failed");
+        return;
+    }
+    Serial.println("[PROBE] target missing");
+}
 const char* url(){
     if(endpoint.isEmpty()) endpoint=String("http://")+TRACKER_TAILNET_PEER+":"+String(TRACKER_TAILNET_PORT)+TRACKER_TAILNET_PATH;
     return endpoint.c_str();

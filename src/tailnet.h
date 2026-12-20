@@ -4,6 +4,7 @@
 #include <microlink.h>
 namespace tailnet {
 bool enabled();
+void probe();
 bool ready(); // Called only by uploader worker, bounded wait and WDT servicing.
 const char* url();
 class Client final : public NetworkClient {

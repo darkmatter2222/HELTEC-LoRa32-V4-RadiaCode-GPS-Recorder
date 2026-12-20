@@ -522,6 +522,15 @@ static void handleSerialCommand(const String& line) {
                       (unsigned)gGps.baud(), (unsigned)gGps.lastByteMs());
         return;
     }
+#if defined(TRACKER_HW_V4_R2)
+    if (upper == "TAILTEST" || upper == "TAILTEST2") {
+        if (gWifi.enabled()) {
+            gWifi.requestProbe(upper == "TAILTEST2");
+            Serial.println("[PROBE] requested");
+        } else Serial.println("[PROBE] uploader disabled");
+        return;
+    }
+#endif
     if (upper == "SYNC") {
         // Force an immediate Wi-Fi upload cycle, regardless of the cadence.
         if (!gWifi.enabled()) {
@@ -535,6 +544,7 @@ static void handleSerialCommand(const String& line) {
         return;
     }
     if (upper == "MEM") {
+        Serial.printf("[MEM] reset=%d uptime=%lu\n",int(esp_reset_reason()),(unsigned long)millis());
         Serial.printf("[MEM] internalFree=%u internalLargest=%u internalMinimum=%u psramFree=%u psramTotal=%u loopStackFree=%u\n",
             (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
             (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
