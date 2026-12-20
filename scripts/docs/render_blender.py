@@ -1,4 +1,4 @@
-"""Compatibility entry point for revision B CAD rendering."""
+"""Compatibility entry point for revision C CAD rendering."""
 from pathlib import Path
 import runpy
-runpy.run_path(str(Path(__file__).resolve().parents[2]/'hardware/v4/rev-b/render.py'),run_name='__main__')
+runpy.run_path(str(Path(__file__).resolve().parents[2]/'hardware/v4/rev-c/render.py'),run_name='__main__')

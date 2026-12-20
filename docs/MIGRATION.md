@@ -175,3 +175,7 @@ Mechanical values above are from the recovered package, not inferred from photog
 ## Mechanical revision B
 
 The first V4 tray failed the owner's physical trial. It is withdrawn. See [the replacement rail enclosure](../hardware/v4/README.md) and [its assembly review](../hardware/v4/rev-b/DESIGN-REVIEW.md). The owner confirmed that the same actual battery fits the V2 channel; that channel is preserved. The new device cradle replaces the original upper slide while retaining the installed ball and split jaws.
+
+## Physical enclosure feedback: revision C
+
+The owner assembled revision B and confirmed board/GPS and button fit, but the SMA base failed to fit and the shell was too bulky. Revision C retains the battery/board datums with an 88 × 43 × 27.2 mm contoured body, a tighter screen aperture shifted +Y 1.5 mm (USB left), and an accessible 12.2 mm LoRa-base pocket below GPS. See [current assembly instructions](../hardware/v4/README.md). Use the complete revision-C shell/cap/sled/cradle set; the existing ball/jaws stay unchanged.

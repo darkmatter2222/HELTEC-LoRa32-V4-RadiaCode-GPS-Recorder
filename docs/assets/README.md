@@ -1,11 +1,11 @@
 # README visual assets
 
-All case images are rendered from this repository's actual meshes. They show the clean-sheet revision B with documented board/GPS envelopes and the original V2 battery channel. They do not depict a physically validated assembly. Gold/gray colors distinguish parts and are illustrative.
+All case images are rendered from this repository's actual meshes. They show the clean-sheet revision C with documented board/GPS envelopes and the original V2 battery channel. They do not depict a physically validated assembly. Gold/gray colors distinguish parts and are illustrative.
 
 | Asset | Source |
 |---|---|
 | `case-rear.png` | Rear view showing the continuous flush V4 back wall |
-| `hero.png`, `case-render.png` | Blender orthographic render of V4 revision B shell, integral-button cap and component envelopes |
+| `hero.png`, `case-render.png` | Blender orthographic render of V4 revision C shell, integral-button cap and component envelopes |
 | `enclosure-gallery.png` | Closed, guided-carriage and mount views; ball/jaws unchanged, device cradle replaced |
 | `wiring-map.png`, `wiring-map.svg` | Logical signal diagram based on `src/config.h`, initialization and documented V4.3 references; not physical connector order |
 | `viewer-demo.png` | Actual local React viewer, captured in Chromium with fully synthetic API fixtures and a visible demo label; offline schematic grid used instead of external basemap tiles |

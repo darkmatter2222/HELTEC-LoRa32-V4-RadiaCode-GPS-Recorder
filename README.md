@@ -40,29 +40,31 @@ A compact, battery-powered recorder for **RadiaCode measurements and GPS tracks*
 
 ## See the rebuilt enclosure
 
-![Revision B closed case, captured carriage and preserved ball mount](docs/assets/enclosure-gallery.png)
+![Same-scale comparison of printed revision B and compact revision C](hardware/v4/rev-c/review/comparison.png)
 
-**Revision B: 91 × 45 × 31.5 mm.** This is a clean-sheet replacement for the rejected top-loading tray. It restores side loading, keeps the proven **69 × 37 × 11 mm V2 battery channel**, and adds PCB edge rails, a separate GPS cradle, an open LoRa bulkhead port, and reinforced integral flexure buttons. The GPS ceramic faces the outer cover and is retained by its PCB ends, away from the main board. Rounded outer edges and side-wall-supported M3 fasteners replace the old sharp box and thin corner posts.
+![Revision C closed case, captured carriage and preserved ball mount](docs/assets/enclosure-gallery.png)
+
+**Revision C: 88 × 43 × 27.2 mm—20.2% less bounding-box volume than revision B.** The owner confirmed revision B’s sled and button fit; this revision reduces the bulky shell, corrects the screen border and enlarges the LoRa base pocket. It retains side loading, keeps the proven **69 × 37 × 11 mm V2 battery channel**, and adds PCB edge rails, a separate GPS cradle, an open LoRa bulkhead port, and reinforced integral flexure buttons. The GPS ceramic faces the outer cover and is retained by its PCB ends, away from the main board. Sloping rounded shoulders and a lower roof reduce the box profile. The centered LoRa connector enters from the USB opening into a 12.2 mm base pocket below GPS; print the small bulkhead gauge first.
 
 The installed windshield ball and split jaws remain byte-identical. The larger device uses a new cradle. The back stays flush; the optional LoRa port is a reinforced, closed pilot in the GPS nose.
 
 | Explore the CAD | Contents |
 |---|---|
 | [Assembly and printing guide](hardware/v4/README.md) | Loading order, PLA orientations, inserts, screws and fit coupons |
-| [Engineering review](hardware/v4/rev-b/DESIGN-REVIEW.md) | Photo findings, Heltec CAD/drawing sources, retention and qualification limits |
-| [Interactive assembly review](hardware/v4/rev-b/Assembly-Review.html) | Download/open locally; orbit, explode and animate each loading stage |
-| [Print-oriented parts](hardware/v4/rev-b/PRINT) | Shell, cap with flexures, guided carriage, keeper, new cradle and fit coupons |
-| [3D assembly](hardware/v4/rev-b/assembly_REVIEW.glb) | CAD with documented electronics envelopes; not a plate of printable parts |
-| [Geometry checks](hardware/v4/rev-b/review/checks.json) | Component clearances, mated-plug reservations, insertion stages, fastener/tool access and mount hashes |
+| [Engineering review](hardware/v4/rev-c/DESIGN-REVIEW.md) | Photo findings, Heltec CAD/drawing sources, retention and qualification limits |
+| [Interactive assembly review](hardware/v4/rev-c/Assembly-Review.html) | Download/open locally; orbit, explode and animate each loading stage |
+| [Print-oriented parts](hardware/v4/rev-c/PRINT) | Shell, cap with flexures, guided carriage, keeper, new cradle and fit coupons |
+| [3D assembly](hardware/v4/rev-c/assembly_REVIEW.glb) | CAD with documented electronics envelopes; not a plate of printable parts |
+| [Geometry checks](hardware/v4/rev-c/review/checks.json) | Component clearances, mated-plug reservations, insertion stages, fastener/tool access and mount hashes |
 
 <details>
 <summary><strong>See the internal retention and buttons</strong></summary>
 
-![Guided electronics carriage and integral-button cap](hardware/v4/rev-b/review/carriage.png)
+![Guided electronics carriage and integral-button cap](hardware/v4/rev-c/review/carriage.png)
 
-![Open LoRa connector hole](hardware/v4/rev-b/review/lora-port.png)
+![Open LoRa connector hole](hardware/v4/rev-c/review/lora-port.png)
 
-![Integral flexure buttons](hardware/v4/rev-b/review/buttons.png)
+![Integral flexure buttons](hardware/v4/rev-c/review/buttons.png)
 
 The original downloadable tray/deck/bezel/plunger set has been withdrawn. Print the small rail and insert coupons before another full enclosure. The battery channel is grounded in the owner's successful V2 fit; actual printed V4 fit, stock cable movement, Wi-Fi radiator dimensions, flexure life and RF performance still need physical validation. These are digital assembly checks, not a claim that the new case was physically assembled here.
 
@@ -237,7 +239,7 @@ If `TRACKER_FIXTURE` is unset, fixture replay can be skipped; do not report that
 |---|---|
 | [`src/`](src) | Firmware, board configuration, OLED, GPS, BLE, storage, upload and tailnet adapter |
 | [`boards/`](boards) | Explicit V4 R2 board definition |
-| [`hardware/v4/`](hardware/v4) | Revision B rail enclosure, fit coupons, source and assembly review |
+| [`hardware/v4/`](hardware/v4) | Revision C compact rail enclosure, fit coupons, source and assembly review |
 | [`hardware/legacy-mount-rev02/`](hardware/legacy-mount-rev02) | Preserved car-mount reference |
 | [`api/`](api) · [`web/`](web) | Ingest service and session viewer |
 | [`test/`](test) · [`scripts/`](scripts) | Logic tests, replay checks, diagnostics and documentation tools |
