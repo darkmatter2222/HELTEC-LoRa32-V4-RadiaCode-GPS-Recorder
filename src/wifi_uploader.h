@@ -13,6 +13,7 @@
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
 #include <vector>
+#include <atomic>
 
 #include "wifi_gate.h"
 
@@ -50,6 +51,12 @@ public:
     // Also clears the on-screen countdown so the STORAGE screen shows the
     // cycle as imminent instead of the stale pre-poke deadline (v2.3).
     void requestNow();
+#if defined(TRACKER_HW_V4_R2)
+    void requestProbe(bool mobile) { probe_.store(mobile ? 2 : 1); requestNow(); }
+private:
+    std::atomic<int> probe_{0};
+public:
+#endif
 
     // Run one full upload cycle synchronously on the calling task. Blocks.
     // Use sparingly (e.g. from the SYNC serial command).
@@ -107,7 +114,7 @@ private:
     static void taskTrampoline(void* arg);
     void taskLoop();
 
-    bool connectWifi();
+    bool connectWifi(bool mobileOnly=false);
     bool preferRemote_ = false;
     struct Deferred { String name; uint32_t until = 0; };
     Deferred deferred_[8];

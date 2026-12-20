@@ -11,7 +11,7 @@ Host compilation and geometry checks do not constitute a hardware release.
 7. Measure pack, GPS carrier/antenna, FPC, connectors, switch positions and stock bracket. Update layout.json. Print fit coupons first. Verify no battery pressure, switch preload, pinching or blocked antenna; insert/removal and keeper sweep with cables fitted.
 8. Preserve the windshield ball/jaws. Check fastener engagement, secure retention, visibility, GPS reception and parked-car temperatures with a suitable material and battery limits.
 
-Initial local validation outcomes are recorded in the migration pull request. No device, vehicle, real tailnet or physical print was accessible during preparation.
+The initial migration used simulation. The [subsequent V4.3 R2 bench checks](V4-BRINGUP.md) cover boot, storage and two live connectivity paths. Complete the remaining acceptance steps before field deployment.
 
 ## Charging upload gate (4.0.0-alpha.2)
 

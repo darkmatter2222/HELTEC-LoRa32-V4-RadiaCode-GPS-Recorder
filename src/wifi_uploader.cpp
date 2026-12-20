@@ -215,6 +215,19 @@ void WifiUploader::taskLoop() {
         ++cycle_;
         request_ = 0;
         event_log::markRequest(cycle_, 0);
+#if defined(TRACKER_HW_V4_R2)
+        if (int probe=probe_.exchange(0)) {
+            if (!tailnet::enabled() || !vbatGateAllows()) {
+                Serial.println("[PROBE] disabled or battery gate closed");
+            } else {
+                Serial.println("[PROBE] connecting");
+                if (connectWifi(probe==2)) {
+                    Serial.println("[PROBE] tunnel ready");
+                    tailnet::probe();
+                } else Serial.println("[PROBE] network unavailable");
+            }
+        }
+#endif
         runOnce();
         if (failedCount() > failBefore && uploadedCount_ == okBefore) {
             ++consecutiveFailures_;
@@ -294,7 +307,7 @@ bool WifiUploader::tryConnect(const char* ssid, const char* pass,
 }
 
 
-bool WifiUploader::connectWifi() {
+bool WifiUploader::connectWifi(bool mobileOnly) {
     // Reset per-cycle state so a stale pointer from a previous cycle is never
     // used if begin() was somehow called twice or in a weird order.
     activeIngestUrl_  = nullptr;
@@ -315,7 +328,7 @@ bool WifiUploader::connectWifi() {
     // are enabled"). The BLE coexistence arbiter requires WIFI_PS_MIN_MODEM.
     // ------------------------------------------------------------------ //
 #if defined(TRACKER_HW_V4_R2)
-    if(!tailnet::enabled() || preferRemote_)
+    if(!tailnet::enabled() || (mobileOnly ? WiFi.SSID()!=secrets::WIFI_SSID2 : preferRemote_))
 #endif
     WiFi.disconnect(false, false);
     vTaskDelay(pdMS_TO_TICKS(wgate::CONNECT_SETTLE_MS));   // brief settle before begin()
@@ -323,7 +336,7 @@ bool WifiUploader::connectWifi() {
     // Home first on every normal cycle. A failed service gets one alternate-first cycle.
     const bool alternate = preferRemote_;
     preferRemote_ = false;
-    const bool hasHome   = hasProfile(secrets::WIFI_SSID,   secrets::INGEST_URL);
+    const bool hasHome   = !mobileOnly && hasProfile(secrets::WIFI_SSID,   secrets::INGEST_URL);
     const bool hasRemote = hasProfile(secrets::WIFI_SSID2,  secrets::INGEST_URL2);
     const int  nProfiles = (hasHome ? 1 : 0) + (hasRemote ? 1 : 0);
 
@@ -348,6 +361,10 @@ bool WifiUploader::connectWifi() {
                         (unsigned)cycle_, remote ? "remote" : "home", status,
                         (unsigned)disconnectReason(), (unsigned)elapsed);
             continue;
+        }
+        if (mobileOnly) {
+            if (WiFi.SSID()!=secrets::WIFI_SSID2) return false;
+            Serial.println("[PROBE] secondary confirmed");
         }
         activeIngestUrl_ = remote ? secrets::INGEST_URL2 : secrets::INGEST_URL;
 #if defined(TRACKER_HW_V4_R2)
