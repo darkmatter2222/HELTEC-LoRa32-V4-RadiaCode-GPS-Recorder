@@ -46,20 +46,20 @@ struct Digit : Adafruit_GFX {
         if(color && x>=0 && x<5 && y>=0 && y<7) rows[y]|=1u<<x;
     }
 };
-void number(int y,double value,int decimals,const char* unit,bool valid) {
+void number(int y,double value,int decimals,const char* unit,bool valid,bool compactLeft=false) {
     char digits[48]="---";
     if(valid && std::isfinite(value) && value>=0) {
         snprintf(digits,sizeof(digits),"%.*f",decimals,value);
         if(strlen(digits)>8) snprintf(digits,sizeof(digits),"%.1e",value);
     }
     const int count=strlen(digits);
-    // Right edge x=81, leaving x=82..93 clear at every precision.
-    const int pitch=std::min(16,80/count);
-    const int width=pitch-3;
+    // CPS occupies x=0..46. Keep all five glyph columns even at eight characters.
+    const int pitch=compactLeft?std::min(13,48/count):std::min(16,80/count);
+    const int width=compactLeft?std::max(5,pitch-2):pitch-3;
     for(int i=0;i<count;++i) {
         Digit glyph;
         glyph.drawChar(0,0,digits[i],1,0,1);
-        const int left=85-(count-i)*pitch;
+        const int left=compactLeft?i*pitch:85-(count-i)*pitch;
         for(int row=0;row<18;++row) {
             const auto bits=glyph.rows[(row*7+3)/18];
             for(int col=0;col<width;++col)
@@ -67,7 +67,7 @@ void number(int y,double value,int decimals,const char* unit,bool valid) {
                     canvas.drawPixel(left+col,y+1+row,1);
         }
     }
-    label(94,y+6,unit);
+    label(compactLeft?49:94,y+6,unit);
 }
 void header(const char* detector,bool fix,unsigned sats,int battery,bool recording) {
     char text[16];
@@ -85,10 +85,24 @@ void header(const char* detector,bool fix,unsigned sats,int battery,bool recordi
     canvas.fillRect(126,4,2,3,0);
     if(battery>0) canvas.fillRect(117,4,(7*battery+99)/100,3,0);
 }
-void dashboard(bool fresh,float rate,float cps) {
+void counter(int y,const char* name,bool known,uint32_t value) {
+    // Three label cells and six right-aligned value cells, including overflow.
+    char text[7]="--";
+    if(known) {
+        if(value>999999) snprintf(text,sizeof(text),"%luM+",(unsigned long)(value/1000000));
+        else snprintf(text,sizeof(text),"%lu",(unsigned long)value);
+    }
+    label(73,y,name);
+    label(127-6*strlen(text),y,text);
+}
+void dashboard(bool fresh,float rate,float cps,bool queueKnown,uint32_t queued,
+               bool samplesKnown,uint32_t samples) {
     number(14,rate,3,rateUnit,fresh);
     canvas.drawFastHLine(0,38,128,1);
-    number(42,cps,1,"CPS",fresh);
+    number(42,cps,1,"CPS",fresh,true);
+    canvas.drawFastVLine(69,41,21,1);
+    counter(42,"Up",queueKnown,queued);
+    counter(54,"Smp",samplesKnown,samples);
 }
 void displayTask(void*) {
     Image* image;
@@ -181,7 +195,9 @@ void Ui::tick(uint32_t event,uint32_t when,int type) {
     }
     header(detector,fix,sats,vbatPct_,fix && fresh && store_ && store_->isRecording());
     if(screen_==SCREEN_STATS) {
-        dashboard(fresh,lastReading_.uSvPerHour,lastReading_.cps);
+        dashboard(fresh,lastReading_.uSvPerHour,lastReading_.cps,
+                  wifi_ && wifi_->known(),wifi_?wifi_->queued():0,
+                  store_!=nullptr,store_?store_->sampleCount():0);
     } else if(screen_==SCREEN_GPS) {
         if(fix) {
             snprintf(b,sizeof(b),"Lat %+.6f",gps_->latitude());line(14,b);

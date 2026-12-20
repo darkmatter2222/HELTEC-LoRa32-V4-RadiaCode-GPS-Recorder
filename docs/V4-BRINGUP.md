@@ -9,6 +9,7 @@ On 19 December 2026 one ESP32-S3 board with 16 MiB flash and 2 MiB PSRAM reached
 The V2 used a larger color screen. The V4 uses a monochrome 128 × 64 panel. Equal-sized text made the readings difficult to pick out. The new layout reserves the top strip for status and gives each measurement its own row.
 
 - **Top row** shows dose rate in µSv/h to three decimal places. **Bottom row** shows counts per second to one decimal place. The Dose page separately shows cumulative µSv since reset.
+- **Up** counts closed session files queued for upload. **Smp** counts samples in the active file, as on V2. When that file moves to the upload queue, Smp resets even if the upload is still pending. Dashes indicate an unknown count. Values above 999,999 display in whole millions with a plus sign.
 - **NO FIX** means location is unavailable. A fresh detector reading still appears. The recorder requires a valid timestamp and GPS fix for a geotagged sample. The GPS page shows satellite count during acquisition and adds coordinates, altitude, speed and accuracy information after lock.
 - **RC OK** means the detector is ready with fresh data. SCAN, LINK and INIT describe connection progress. WAIT means ready without fresh data. A disconnected or stale reading changes to dashes after invalidation or five seconds. A measured zero remains a number.
 - **Solid dot** appears when storage reports recording, GPS has a fix and detector data is fresh. It does not certify that an individual row reached disk or the server.

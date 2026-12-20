@@ -242,15 +242,19 @@ static bool sampleBattery(uint32_t now) {
 
 static void enablePeripherals() {
 #if defined(TRACKER_HW_V4_R2)
-    // Set output latches before enabling the pins to avoid rail glitches.
-    digitalWrite(cfg::VEXT_CTRL_PIN, LOW); pinMode(cfg::VEXT_CTRL_PIN, OUTPUT);
-    digitalWrite(cfg::VGNSS_CTRL_PIN, LOW); pinMode(cfg::VGNSS_CTRL_PIN, OUTPUT);
-    digitalWrite(cfg::GPS_WAKE_PIN, HIGH); pinMode(cfg::GPS_WAKE_PIN, OUTPUT);
-    digitalWrite(cfg::GPS_RESET_PIN, HIGH); pinMode(cfg::GPS_RESET_PIN, OUTPUT);
-    digitalWrite(cfg::VBAT_EN_PIN, LOW); pinMode(cfg::VBAT_EN_PIN, OUTPUT);
+    // Arduino-ESP32 3.x ignores digitalWrite until GPIO ownership is established.
+    const auto drive = [](uint8_t pin, uint8_t level) {
+        pinMode(pin, OUTPUT);
+        digitalWrite(pin, level);
+    };
+    drive(cfg::VEXT_CTRL_PIN, LOW);
+    drive(cfg::VGNSS_CTRL_PIN, LOW);
+    drive(cfg::GPS_WAKE_PIN, HIGH);
+    drive(cfg::GPS_RESET_PIN, HIGH);
+    drive(cfg::VBAT_EN_PIN, LOW);
     // Keep the optional LoRa RF front end off.
-    digitalWrite(2, LOW); pinMode(2, OUTPUT);
-    digitalWrite(7, LOW); pinMode(7, OUTPUT);
+    drive(2, LOW);
+    drive(7, LOW);
     delay(250);
 #else
 
@@ -759,8 +763,9 @@ static void handleSerialCommand(const String& line) {
                           gGps.latitude(), gGps.longitude(),
                           gGps.altitudeMeters(), gGps.speedKph());
         } else if (gGps.bytesIn() == 0) {
-            Serial.println("[GPS] *** NO BYTES from module. Check VGNSS rail (GPIO3) "
-                           "and RX/TX wiring. Try GREBAUD or GPASSTHRU 5.");
+            Serial.printf("[GPS] *** NO BYTES from module. Check VGNSS control (GPIO%u) "
+                          "and GPS TX -> ESP RX (GPIO%u).\n",
+                          (unsigned)cfg::VGNSS_CTRL_PIN, (unsigned)cfg::GPS_RX_PIN);
         } else if (gGps.passedChecksum() == 0 && gGps.bytesIn() > 100) {
             Serial.println("[GPS] *** bytes arriving but no valid NMEA. Wrong baud? Try GREBAUD.");
         } else {
